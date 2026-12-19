@@ -104,3 +104,19 @@ def test_refusal_raises():
     client, _ = _fake_client([_message([], "refusal")])
     with pytest.raises(AgentError):
         run_agent(LOG, client=client)
+
+
+def test_model_and_effort_are_passed_through():
+    client, requests = _fake_client([_message([_tool_use("t1", "submit_triage", GOOD_TRIAGE)], "tool_use")])
+    run = run_agent(LOG, client=client, model="haiku", effort="low")
+    body = requests[0]
+    assert body["model"] == "claude-haiku-5-5"
+    assert body["output_config"] == {"effort": "low"}
+    assert "fallbacks" not in body  # Haiku 不支持服务端 fallback
+    assert run.cost_usd == pytest.approx(10 / 1e6 * 0.10 + 5 / 1e6 * 0.50)
+
+
+def test_default_model_uses_fallback():
+    client, requests = _fake_client([_message([_tool_use("t1", "submit_triage", GOOD_TRIAGE)], "tool_use")])
+    run_agent(LOG, client=client)
+    assert requests[0]["model"] == "claude-opus-5-5" and requests[0]["fallbacks"] == "default"

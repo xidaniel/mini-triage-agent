@@ -8,9 +8,10 @@ from dataclasses import dataclass
 
 import anthropic
 
+from triage.models import DEFAULT_MODEL, fallback_kwargs, request_cost, resolve
 from triage.schema import TriageResult
 
-MODEL = "claude-opus-5-5"
+DEFAULT_EFFORT = "low"  # 分类任务不需要深度思考，省钱省时间
 
 SYSTEM_PROMPT = """You are a CI failure triage assistant.
 You read the log of a failed CI job and decide why it failed.
@@ -37,6 +38,7 @@ class ClassifyRun:
     result: TriageResult
     input_tokens: int
     output_tokens: int
+    cost_usd: float
 
 
 def classify_log(log_text: str, client: anthropic.Anthropic | None = None) -> TriageResult:
@@ -44,14 +46,19 @@ def classify_log(log_text: str, client: anthropic.Anthropic | None = None) -> Tr
     return classify_log_run(log_text, client).result
 
 
-def classify_log_run(log_text: str, client: anthropic.Anthropic | None = None) -> ClassifyRun:
+def classify_log_run(
+    log_text: str,
+    client: anthropic.Anthropic | None = None,
+    model: str = DEFAULT_MODEL,
+    effort: str = DEFAULT_EFFORT,
+) -> ClassifyRun:
     client = client or anthropic.Anthropic()  # 从环境变量 ANTHROPIC_API_KEY 读 key
 
     if len(log_text) > LARGE_LOG_CHARS:
         print(f"[warn] 日志有 {len(log_text):,} 个字符，这次调用会比较贵。")
 
     response = client.beta.messages.parse(
-        model=MODEL,
+        model=resolve(model).id,
         max_tokens=4096,
         system=SYSTEM_PROMPT,
         messages=[
@@ -61,14 +68,16 @@ def classify_log_run(log_text: str, client: anthropic.Anthropic | None = None) -
             }
         ],
         output_format=TriageResult,      # 结构化输出：返回值一定符合 TriageResult
-        output_config={"effort": "low"},  # 分类任务不需要深度思考，省钱省时间
-        # 如果模型因安全策略拒绝回答，服务端会自动换一个模型重试
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
+        output_config={"effort": effort},
+        **fallback_kwargs(model),        # 被安全策略拒绝时，服务端自动换模型重试
     )
 
     if response.stop_reason == "refusal":
         raise RuntimeError(f"模型拒绝了这次请求: {response.stop_details}")
     if response.parsed_output is None:
         raise RuntimeError(f"没有拿到结构化结果，stop_reason={response.stop_reason}")
-    return ClassifyRun(response.parsed_output, response.usage.input_tokens, response.usage.output_tokens)
+    usage = response.usage
+    return ClassifyRun(
+        response.parsed_output, usage.input_tokens, usage.output_tokens,
+        request_cost(model, usage.input_tokens, usage.output_tokens),
+    )
