@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 1 | 项目骨架 + 最小例子：读一条日志，调一次模型，输出结构化分类 | 已搭好 | ✅ |
 | 2a | 日志工具（`triage/tools.py`）：看结尾、正则搜索、按行号查看 | 已完成 | ✅ |
-| 2b | agent 循环（`triage/agent.py`） | | TODO |
+| 2b | agent 循环（`triage/agent.py`）：用工具查日志，调用 `submit_triage` 提交结论 | 已完成 | ✅ |
 | 3 | 评估准确率（`evals/run_eval.py`），对比单次调用和 agent | Cherry | TODO |
 | 之后 | 检索相似历史失败（RAG）、威胁模型、自动开 PR 等 | Cherry | 待定 |
 
@@ -21,7 +21,7 @@ triage/
   classify.py         第 1 周：单次模型调用的分类器
   __main__.py         命令行入口
   tools.py            第 2 周：agent 的日志工具
-  agent.py            第 2 周 TODO：agent 循环
+  agent.py            第 2 周：agent 循环
 evals/
   dataset.jsonl       带标准答案的样本
   run_eval.py         第 3 周 TODO：算准确率
@@ -56,6 +56,11 @@ tests/                不调用 API 的小测试
    }
    ```
    再试试另外两条日志，看分类对不对。
+6. **跑 agent 版本**（会调用几次 API）：
+   ```bash
+   python -m triage --agent samples/logs/pytest_assertion.log
+   ```
+   会打印每一步调用了哪个工具，最后输出轮数、token 用量和分类结果。
 
 ## 设计说明（面试时可以讲）
 
