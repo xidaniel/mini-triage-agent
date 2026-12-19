@@ -1,3 +1,6 @@
 {"log": "samples/logs/pytest_assertion.log", "expected": "test_failure"}
 {"log": "samples/logs/pip_dependency_conflict.log", "expected": "dependency"}
 {"log": "samples/logs/runner_network_timeout.log", "expected": "infra"}
+{"log": "samples/logs/mypy_type_error.log", "expected": "build_error"}
+{"log": "samples/logs/flaky_port_in_use.log", "expected": "flaky"}
+{"log": "samples/logs/long_npm_peer_conflict.log", "expected": "dependency"}

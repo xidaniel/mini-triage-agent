@@ -1,0 +1,16 @@
+2026-12-18T14:05:00.100Z ##[group]Run pytest -q tests/integration
+2026-12-18T14:05:09.441Z ........................E..........                                   [100%]
+2026-12-18T14:05:09.442Z ==================================== ERRORS ====================================
+2026-12-18T14:05:09.442Z _____________________ ERROR at setup of test_webhook_retry ______________________
+2026-12-18T14:05:09.443Z
+2026-12-18T14:05:09.443Z     @pytest.fixture
+2026-12-18T14:05:09.443Z     def mock_server():
+2026-12-18T14:05:09.444Z >       server = HTTPServer(("127.0.0.1", 8081), Handler)
+2026-12-18T14:05:09.444Z E       OSError: [Errno 98] Address already in use
+2026-12-18T14:05:09.445Z
+2026-12-18T14:05:09.445Z tests/integration/conftest.py:31: OSError
+2026-12-18T14:05:09.446Z =========================== short test summary info ============================
+2026-12-18T14:05:09.446Z ERROR tests/integration/test_webhook.py::test_webhook_retry - OSError: [Errno 98] Address already in use
+2026-12-18T14:05:09.447Z 34 passed, 1 error in 8.92s
+2026-12-18T14:05:09.448Z Note: this test passed on the previous 14 runs of main and on attempt 1 of this commit's re-run.
+2026-12-18T14:05:09.560Z ##[error]Process completed with exit code 1.
