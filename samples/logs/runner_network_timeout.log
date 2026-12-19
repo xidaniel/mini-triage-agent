@@ -1,0 +1,15 @@
+2026-12-18T11:40:00.010Z ##[group]Run actions/checkout@v4
+2026-12-18T11:40:01.233Z ##[endgroup]
+2026-12-18T11:40:01.240Z ##[group]Run docker build -t app:ci .
+2026-12-18T11:40:01.980Z #1 [internal] load build definition from Dockerfile
+2026-12-18T11:40:02.114Z #2 [internal] load metadata for docker.io/library/python:3.12-slim
+2026-12-18T11:40:32.120Z #2 ERROR: failed to do request: Head "https://registry-1.docker.io/v2/library/python/manifests/3.12-slim": dial tcp 54.227.20.253:443: i/o timeout
+2026-12-18T11:40:32.121Z ------
+2026-12-18T11:40:32.121Z  > [internal] load metadata for docker.io/library/python:3.12-slim:
+2026-12-18T11:40:32.122Z ------
+2026-12-18T11:40:32.122Z Dockerfile:1
+2026-12-18T11:40:32.123Z --------------------
+2026-12-18T11:40:32.123Z    1 | >>> FROM python:3.12-slim
+2026-12-18T11:40:32.123Z --------------------
+2026-12-18T11:40:32.124Z ERROR: failed to solve: python:3.12-slim: failed to resolve source metadata for docker.io/library/python:3.12-slim: failed to do request: dial tcp 54.227.20.253:443: i/o timeout
+2026-12-18T11:40:32.301Z ##[error]Process completed with exit code 1.

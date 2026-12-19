@@ -1,0 +1,25 @@
+2026-12-18T09:12:01.104Z ##[group]Run actions/checkout@v4
+2026-12-18T09:12:02.381Z ##[endgroup]
+2026-12-18T09:12:02.390Z ##[group]Run actions/setup-python@v5
+2026-12-18T09:12:05.772Z Successfully set up CPython (3.12.8)
+2026-12-18T09:12:05.773Z ##[endgroup]
+2026-12-18T09:12:05.780Z ##[group]Run pip install -r requirements.txt
+2026-12-18T09:12:19.016Z Successfully installed fastapi-0.115.6 httpx-0.28.1 pydantic-2.10.4 pytest-8.3.4
+2026-12-18T09:12:19.120Z ##[endgroup]
+2026-12-18T09:12:19.125Z ##[group]Run pytest -q
+2026-12-18T09:12:21.402Z ..........F.....                                                 [100%]
+2026-12-18T09:12:21.403Z =================================== FAILURES ===================================
+2026-12-18T09:12:21.403Z ___________________________ test_apply_discount_caps ___________________________
+2026-12-18T09:12:21.404Z
+2026-12-18T09:12:21.404Z     def test_apply_discount_caps():
+2026-12-18T09:12:21.404Z         cart = Cart(items=[Item("book", price=40.0, qty=2)])
+2026-12-18T09:12:21.405Z >       assert apply_discount(cart, percent=150).total == 0.0
+2026-12-18T09:12:21.405Z E       AssertionError: assert -40.0 == 0.0
+2026-12-18T09:12:21.405Z E        +  where -40.0 = Cart(items=[Item(name='book', price=40.0, qty=2)], total=-40.0).total
+2026-12-18T09:12:21.406Z E        +    where Cart(...) = apply_discount(Cart(...), percent=150)
+2026-12-18T09:12:21.406Z
+2026-12-18T09:12:21.406Z tests/test_pricing.py:27: AssertionError
+2026-12-18T09:12:21.407Z =========================== short test summary info ============================
+2026-12-18T09:12:21.407Z FAILED tests/test_pricing.py::test_apply_discount_caps - AssertionError: assert -40.0 == 0.0
+2026-12-18T09:12:21.408Z 1 failed, 15 passed in 1.84s
+2026-12-18T09:12:21.512Z ##[error]Process completed with exit code 1.

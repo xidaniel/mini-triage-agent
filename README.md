@@ -1,2 +1,64 @@
 # mini-triage-agent
-A simple version of the triage agent
+
+一个小型的 CI 失败分诊（triage）agent：读一段失败的 CI 日志，判断失败原因属于哪一类，引用日志里的证据，并给出下一步建议。
+
+这是一个学习项目，按周推进：
+
+| 周 | 内容 | 谁来写 | 状态 |
+|---|---|---|---|
+| 1 | 项目骨架 + 最小例子：读一条日志，调一次模型，输出结构化分类 | 已搭好 | ✅ |
+| 2 | 工具（`triage/tools.py`）+ agent 循环（`triage/agent.py`） | Cherry | TODO |
+| 3 | 评估准确率（`evals/run_eval.py`），对比单次调用和 agent | Cherry | TODO |
+| 之后 | 检索相似历史失败（RAG）、威胁模型、自动开 PR 等 | Cherry | 待定 |
+
+## 目录结构
+
+```
+.devcontainer/        Codespaces 环境配置（Python 3.12，自动装依赖）
+triage/
+  schema.py           分类类别和结果的数据结构
+  classify.py         第 1 周：单次模型调用的分类器
+  __main__.py         命令行入口
+  tools.py            第 2 周 TODO：agent 的工具
+  agent.py            第 2 周 TODO：agent 循环
+evals/
+  dataset.jsonl       带标准答案的样本
+  run_eval.py         第 3 周 TODO：算准确率
+samples/logs/         示例 CI 失败日志（测试失败 / 依赖冲突 / 网络超时）
+tests/                不调用 API 的小测试
+```
+
+## 在 Codespaces 里跑起来（iPad 也可以）
+
+1. **拿一个 Claude API key**：在 [Claude Console](https://platform.claude.com/settings/keys) 创建。API 按用量计费，和 claude.ai 订阅是分开的。
+2. **把 key 存成 Codespaces secret**：GitHub → 右上角头像 → Settings → Codespaces → Secrets → New secret。
+   - Name 填 `ANTHROPIC_API_KEY`，Value 粘贴 key
+   - Repository access 里选上这个仓库
+3. **创建 codespace**：仓库页面 → Code → Codespaces → Create codespace on main。第一次启动会自动 `pip install`，等一两分钟。
+   - 如果 codespace 已经开着才加的 secret，需要重启它（Codespaces 菜单 → Rebuild / Restart）才能读到。
+4. **跑测试**（不花钱，不调用 API）：
+   ```bash
+   pytest
+   ```
+5. **跑最小例子**（会调用一次 API）：
+   ```bash
+   python -m triage samples/logs/pytest_assertion.log
+   ```
+   应该看到类似这样的 JSON：
+   ```json
+   {
+     "category": "test_failure",
+     "confidence": 0.95,
+     "summary": "apply_discount 在折扣超过 100% 时返回负数总价",
+     "evidence": ["E       AssertionError: assert -40.0 == 0.0"],
+     "suggested_next_step": "在 apply_discount 里把总价下限设为 0"
+   }
+   ```
+   再试试另外两条日志，看分类对不对。
+
+## 设计说明（面试时可以讲）
+
+- **结构化输出**：`classify.py` 用 Pydantic 定义 `TriageResult`，模型的输出一定符合这个格式，不用自己解析 JSON。
+- **为什么第 1 周不是 agent**：单次调用简单、便宜、好评估，是 baseline。之后的 agent 要证明自己比 baseline 好（准确率更高，或能处理长日志），这正是第 3 周 eval 要回答的问题。
+- **effort = low**：分类任务不需要深度推理，低 effort 更快更省钱。是否需要提高，用 eval 来决定。
+- **不截断日志**：截断可能刚好丢掉关键错误行。长日志的正确处理方式是第 2 周让 agent 用工具按需查看。
