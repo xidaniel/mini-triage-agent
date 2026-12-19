@@ -22,10 +22,11 @@ from dataclasses import dataclass, field
 import anthropic
 from pydantic import ValidationError
 
+from triage.models import DEFAULT_MODEL, fallback_kwargs, request_cost, resolve
 from triage.schema import TriageResult
 from triage.tools import TOOLS, run_tool
 
-MODEL = "claude-opus-5-5"
+DEFAULT_EFFORT = "medium"
 MAX_STEPS = 10
 
 SYSTEM_PROMPT = """You are a CI failure triage agent.
@@ -76,12 +77,15 @@ class AgentRun:
     tool_calls: list[tuple[str, dict]] = field(default_factory=list)
     input_tokens: int = 0
     output_tokens: int = 0
+    cost_usd: float = 0.0
 
 
 def run_agent(
     log_text: str,
     client: anthropic.Anthropic | None = None,
     verbose: bool = False,
+    model: str = DEFAULT_MODEL,
+    effort: str = DEFAULT_EFFORT,
 ) -> AgentRun:
     client = client or anthropic.Anthropic()
     n_lines = len(log_text.splitlines())
@@ -93,21 +97,22 @@ def run_agent(
     ]
     tool_calls: list[tuple[str, dict]] = []
     input_tokens = output_tokens = 0
+    cost = 0.0
 
     for step in range(1, MAX_STEPS + 1):
         response = client.beta.messages.create(
-            model=MODEL,
+            model=resolve(model).id,
             max_tokens=16000,
             system=SYSTEM_PROMPT,
             tools=ALL_TOOLS,
             messages=messages,
-            output_config={"effort": "medium"},
-            # 如果模型因安全策略拒绝，服务端自动换模型重试
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
+            output_config={"effort": effort},
+            **fallback_kwargs(model),  # 被安全策略拒绝时，服务端自动换模型重试
         )
         input_tokens += response.usage.input_tokens
         output_tokens += response.usage.output_tokens
+        # 每次请求单独计价：Haiku 的长 prompt 价格按单次请求的输入长度判断
+        cost += request_cost(model, response.usage.input_tokens, response.usage.output_tokens)
 
         # 原样追加模型的回复（包括 thinking 块），之后的请求才能接上它的推理
         messages.append({"role": "assistant", "content": response.content})
@@ -135,7 +140,7 @@ def run_agent(
                 except ValidationError as e:
                     tool_results.append(_tool_result(block.id, f"Invalid triage: {e}", is_error=True))
                     continue
-                return AgentRun(result, step, tool_calls, input_tokens, output_tokens)
+                return AgentRun(result, step, tool_calls, input_tokens, output_tokens, cost)
 
             output, is_error = run_tool(block.name, block.input, log_text)
             tool_results.append(_tool_result(block.id, output, is_error))

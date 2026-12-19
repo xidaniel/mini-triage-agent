@@ -11,6 +11,7 @@
 | 2b | agent 循环（`triage/agent.py`）：用工具查日志，调用 `submit_triage` 提交结论 | 已完成 | ✅ |
 | 3 | 评估（`evals/run_eval.py`）：对比单次调用和 agent 的准确率、token 成本和耗时 | 已完成 | ✅ |
 | 3b | 难样本扩到 20 条（`samples/generate_hard_samples.py`） | 已完成 | ✅ |
+| 3c | 模型和 effort 对比（`--models` / `--efforts` / `--sweep`），按模型分别计价 | 已完成 | ✅ |
 | 之后 | 检索相似历史失败（RAG）、威胁模型、自动开 PR 等 | Cherry | 待定 |
 
 ## 目录结构
@@ -68,10 +69,16 @@ tests/                不调用 API 的小测试
    python -m evals.run_eval
    ```
    最后打印一张对比表：准确率、token、估算成本、平均耗时，并列出分错的样本。结果存在 `evals/results/`。
+8. **对比更便宜的模型**：
+   ```bash
+   python -m evals.run_eval --sweep                                 # 预设对比，约 3 到 5 美元
+   python -m evals.run_eval --mode agent --models sonnet,haiku --efforts low   # 自选组合
+   ```
+   `--sweep` 会跑 agent 在 Opus / Sonnet / Haiku × low / medium 上的 6 种组合，外加单次调用的 Sonnet 和 Haiku。
 
 ## 设计说明（面试时可以讲）
 
 - **结构化输出**：`classify.py` 用 Pydantic 定义 `TriageResult`，模型的输出一定符合这个格式，不用自己解析 JSON。
 - **为什么第 1 周不是 agent**：单次调用简单、便宜、好评估，是 baseline。之后的 agent 要证明自己比 baseline 好（准确率更高，或能处理长日志），这正是第 3 周 eval 要回答的问题。
-- **effort = low**：分类任务不需要深度推理，低 effort 更快更省钱。是否需要提高，用 eval 来决定。
+- **effort 和模型用 eval 来选**：准确率满分之后，问题就变成在不掉准确率的前提下，最便宜的组合是什么。`--sweep` 用同一批样本给出答案。
 - **不截断日志**：截断可能刚好丢掉关键错误行。长日志的正确处理方式是第 2 周让 agent 用工具按需查看。

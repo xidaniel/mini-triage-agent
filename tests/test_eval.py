@@ -1,7 +1,12 @@
-"""eval 的离线测试：用假的 runner，不调用 API。"""
+"""eval 和计价的离线测试，不调用 API。"""
+
+import argparse
+
+import pytest
 
 from evals import run_eval
-from evals.run_eval import evaluate, load_dataset, summarize
+from evals.run_eval import Config, build_configs, evaluate, load_dataset, summarize
+from triage.models import fallback_kwargs, request_cost
 from triage.schema import TriageResult
 
 
@@ -15,7 +20,7 @@ def _fake_runner(answers: dict[str, str]):
         else:
             raise RuntimeError("no answer")
         result = TriageResult(category=category, confidence=0.8, summary="s", evidence=[], suggested_next_step="n")
-        return result, 100, 10, 2
+        return result, 100, 10, 0.01, 2
 
     return runner
 
@@ -32,12 +37,39 @@ def test_evaluate_and_summarize():
     assert s["correct"] == 1 and s["errors"] == 1
     assert abs(s["accuracy"] - 1 / 3) < 1e-9
     assert s["input_tokens"] == 200 and s["output_tokens"] == 20
-    assert s["cost_usd"] == round(200 / 1e6 * 4 + 20 / 1e6 * 20, 4)
+    assert s["cost_usd"] == 0.02
 
 
 def test_main_writes_results(tmp_path, monkeypatch):
     monkeypatch.setattr(run_eval, "RESULTS_DIR", tmp_path)
-    monkeypatch.setitem(run_eval.RUNNERS, "classify", _fake_runner({"": "test_failure"}))
-    assert run_eval.main(["--mode", "classify", "--limit", "2"]) == 0
-    files = list(tmp_path.glob("*.json"))
-    assert len(files) == 1 and '"accuracy": 0.5' in files[0].read_text()
+    monkeypatch.setattr(run_eval, "make_runner", lambda config: _fake_runner({"": "test_failure"}))
+    assert run_eval.main(["--mode", "classify", "--models", "haiku", "--limit", "2"]) == 0
+    text = next(tmp_path.glob("*.json")).read_text()
+    assert '"classify/haiku/low"' in text and '"accuracy": 0.5' in text
+
+
+def _args(**kw):
+    defaults = {"sweep": False, "mode": "both", "models": "opus", "efforts": None}
+    return argparse.Namespace(**{**defaults, **kw})
+
+
+def test_build_configs_defaults_and_grid():
+    assert build_configs(_args()) == [Config("classify", "opus", "low"), Config("agent", "opus", "medium")]
+    grid = build_configs(_args(mode="agent", models="opus,haiku", efforts="low,high"))
+    assert [c.name for c in grid] == ["agent/opus/low", "agent/opus/high", "agent/haiku/low", "agent/haiku/high"]
+    assert len(build_configs(_args(sweep=True))) == len(run_eval.SWEEP)
+    with pytest.raises(SystemExit):
+        build_configs(_args(models="gpt"))
+
+
+def test_request_cost():
+    assert request_cost("opus", 1_000_000, 100_000) == pytest.approx(4 + 2)
+    assert request_cost("claude-sonnet-5-5", 1_000_000, 0) == pytest.approx(2)
+    # Haiku 超过 10 万输入 token 的请求按长 prompt 价格
+    assert request_cost("haiku", 100_000, 0) == pytest.approx(0.01)
+    assert request_cost("haiku", 200_000, 0) == pytest.approx(0.10)
+
+
+def test_haiku_has_no_fallback():
+    assert fallback_kwargs("haiku") == {}
+    assert fallback_kwargs("opus")["fallbacks"] == "default"

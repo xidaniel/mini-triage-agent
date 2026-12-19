@@ -1,8 +1,10 @@
-"""第 3 周：评估分类准确率，对比单次调用 (classify) 和 agent。
+"""评估分类准确率，对比不同方式 (classify / agent)、模型和 effort。
 
-    python -m evals.run_eval                     # 两种方式都跑
-    python -m evals.run_eval --mode agent        # 只跑 agent
-    python -m evals.run_eval --limit 2           # 只跑前 2 条，调试用
+    python -m evals.run_eval                                  # 默认：Opus，两种方式
+    python -m evals.run_eval --mode agent --models opus,sonnet,haiku
+    python -m evals.run_eval --mode agent --efforts low,medium
+    python -m evals.run_eval --sweep                          # 预设的一组对比，约 3 到 5 美元
+    python -m evals.run_eval --limit 2                        # 只跑前 2 条，调试用
 
 每条样本会调用 API，产生费用。结果会存到 evals/results/<时间>.json，方便对比不同版本。
 
@@ -20,13 +22,20 @@ from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 
+from triage.models import EFFORTS, MODELS
+
 ROOT = Path(__file__).parent.parent
 DATASET = Path(__file__).parent / "dataset.jsonl"
 RESULTS_DIR = Path(__file__).parent / "results"
 
-# Claude Opus 5.5 的价格（美元 / 百万 token），用来估算成本
-PRICE_INPUT_PER_MTOK = 4.0
-PRICE_OUTPUT_PER_MTOK = 20.0
+DEFAULT_EFFORT = {"classify": "low", "agent": "medium"}
+
+# --sweep 预设：agent 在三个模型 × 两档 effort 上对比，classify 补上两个便宜模型
+SWEEP = [
+    *[("agent", m, e) for m in ("opus", "sonnet", "haiku") for e in ("low", "medium")],
+    ("classify", "sonnet", "low"),
+    ("classify", "haiku", "low"),
+]
 
 
 def load_dataset() -> list[dict]:
@@ -41,6 +50,7 @@ class SampleResult:
     confidence: float | None
     input_tokens: int
     output_tokens: int
+    cost_usd: float
     seconds: float
     steps: int | None = None       # 只有 agent 有
     error: str | None = None       # 调用失败时的错误信息
@@ -51,25 +61,35 @@ class SampleResult:
         return self.predicted == self.expected
 
 
-# 一个 runner 接收日志文本，返回 (TriageResult, input_tokens, output_tokens, steps)
+@dataclass(frozen=True)
+class Config:
+    mode: str
+    model: str
+    effort: str
+
+    @property
+    def name(self) -> str:
+        return f"{self.mode}/{self.model}/{self.effort}"
+
+
+# runner 接收日志文本，返回 (TriageResult, input_tokens, output_tokens, cost_usd, steps)
 Runner = Callable[[str], tuple]
 
 
-def _classify_runner(log_text: str) -> tuple:
-    from triage.classify import classify_log_run
+def make_runner(config: Config) -> Runner:
+    if config.mode == "classify":
+        from triage.classify import classify_log_run
 
-    run = classify_log_run(log_text)
-    return run.result, run.input_tokens, run.output_tokens, None
+        def run(log_text: str) -> tuple:
+            r = classify_log_run(log_text, model=config.model, effort=config.effort)
+            return r.result, r.input_tokens, r.output_tokens, r.cost_usd, None
+    else:
+        from triage.agent import run_agent
 
-
-def _agent_runner(log_text: str) -> tuple:
-    from triage.agent import run_agent
-
-    run = run_agent(log_text)
-    return run.result, run.input_tokens, run.output_tokens, run.steps
-
-
-RUNNERS: dict[str, Runner] = {"classify": _classify_runner, "agent": _agent_runner}
+        def run(log_text: str) -> tuple:
+            r = run_agent(log_text, model=config.model, effort=config.effort)
+            return r.result, r.input_tokens, r.output_tokens, r.cost_usd, r.steps
+    return run
 
 
 def evaluate(runner: Runner, samples: list[dict]) -> list[SampleResult]:
@@ -78,67 +98,84 @@ def evaluate(runner: Runner, samples: list[dict]) -> list[SampleResult]:
         log_text = (ROOT / sample["log"]).read_text(encoding="utf-8", errors="replace")
         start = time.monotonic()
         try:
-            result, in_tok, out_tok, steps = runner(log_text)
-            results.append(SampleResult(
-                sample["log"], sample["expected"], result.category.value, result.confidence,
-                in_tok, out_tok, time.monotonic() - start, steps, note=sample.get("note"),
-            ))
+            result, in_tok, out_tok, cost, steps = runner(log_text)
+            r = SampleResult(sample["log"], sample["expected"], result.category.value, result.confidence,
+                             in_tok, out_tok, cost, time.monotonic() - start, steps, note=sample.get("note"))
         except Exception as e:  # 一条失败不影响其他样本，记为错误
-            results.append(SampleResult(
-                sample["log"], sample["expected"], None, None, 0, 0, time.monotonic() - start, error=repr(e),
-                note=sample.get("note"),
-            ))
-        r = results[-1]
+            r = SampleResult(sample["log"], sample["expected"], None, None, 0, 0, 0.0,
+                             time.monotonic() - start, error=repr(e), note=sample.get("note"))
+        results.append(r)
         mark = "✓" if r.correct else "✗"
-        print(f"  {mark} {Path(r.log).name:<32} expected={r.expected:<13} got={r.predicted or 'ERROR'}")
+        print(f"  {mark} {Path(r.log).name:<40} expected={r.expected:<13} got={r.predicted or 'ERROR'}")
     return results
 
 
 def summarize(results: list[SampleResult]) -> dict:
     n = len(results)
-    in_tok = sum(r.input_tokens for r in results)
-    out_tok = sum(r.output_tokens for r in results)
-    cost = in_tok / 1e6 * PRICE_INPUT_PER_MTOK + out_tok / 1e6 * PRICE_OUTPUT_PER_MTOK
     return {
         "samples": n,
         "correct": sum(r.correct for r in results),
         "accuracy": sum(r.correct for r in results) / n if n else 0.0,
         "errors": sum(r.error is not None for r in results),
-        "input_tokens": in_tok,
-        "output_tokens": out_tok,
-        "cost_usd": round(cost, 4),
+        "input_tokens": sum(r.input_tokens for r in results),
+        "output_tokens": sum(r.output_tokens for r in results),
+        "cost_usd": round(sum(r.cost_usd for r in results), 4),
         "avg_seconds": round(sum(r.seconds for r in results) / n, 2) if n else 0.0,
     }
+
+
+def build_configs(args) -> list[Config]:
+    if args.sweep:
+        return [Config(*c) for c in SWEEP]
+    modes = ["classify", "agent"] if args.mode == "both" else [args.mode]
+    models = args.models.split(",")
+    for m in models:
+        if m not in MODELS:
+            raise SystemExit(f"Unknown model {m!r}. Choose from {', '.join(MODELS)}.")
+    efforts = args.efforts.split(",") if args.efforts else None
+    for e in efforts or []:
+        if e not in EFFORTS:
+            raise SystemExit(f"Unknown effort {e!r}. Choose from {', '.join(EFFORTS)}.")
+    return [Config(mode, model, effort)
+            for mode in modes for model in models for effort in (efforts or [DEFAULT_EFFORT[mode]])]
+
+
+def print_table(report: dict) -> None:
+    print(f"\n{'config':<24}{'accuracy':>11}{'errors':>8}{'in tok':>11}{'out tok':>10}{'cost $':>9}{'avg s':>8}")
+    for name, data in report.items():
+        s = data["summary"]
+        print(f"{name:<24}{s['correct']:>4}/{s['samples']:<2} {s['accuracy']:>4.0%}{s['errors']:>7}"
+              f"{s['input_tokens']:>11,}{s['output_tokens']:>10,}{s['cost_usd']:>9.4f}{s['avg_seconds']:>8}")
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m evals.run_eval")
     parser.add_argument("--mode", choices=["classify", "agent", "both"], default="both")
+    parser.add_argument("--models", default="opus", help=f"逗号分隔: {','.join(MODELS)}")
+    parser.add_argument("--efforts", help=f"逗号分隔: {','.join(EFFORTS)}。默认 classify=low, agent=medium")
+    parser.add_argument("--sweep", action="store_true", help="跑预设的模型 × effort 对比")
     parser.add_argument("--limit", type=int, help="只跑前 N 条样本")
     args = parser.parse_args(argv)
 
     samples = load_dataset()[: args.limit]
-    modes = ["classify", "agent"] if args.mode == "both" else [args.mode]
+    configs = build_configs(args)
 
     report = {}
-    for mode in modes:
-        print(f"\n== {mode} ({len(samples)} 条样本) ==")
-        results = evaluate(RUNNERS[mode], samples)
-        report[mode] = {"summary": summarize(results), "results": [asdict(r) for r in results]}
+    for config in configs:
+        print(f"\n== {config.name} ({len(samples)} 条样本) ==")
+        results = evaluate(make_runner(config), samples)
+        report[config.name] = {"config": asdict(config), "summary": summarize(results),
+                               "results": [asdict(r) for r in results]}
 
-    print(f"\n{'mode':<10}{'accuracy':>10}{'errors':>8}{'in tok':>10}{'out tok':>10}{'cost $':>9}{'avg s':>8}")
-    for mode, data in report.items():
-        s = data["summary"]
-        print(f"{mode:<10}{s['correct']:>4}/{s['samples']:<2} {s['accuracy']:>4.0%}{s['errors']:>7}"
-              f"{s['input_tokens']:>10,}{s['output_tokens']:>10,}{s['cost_usd']:>9.4f}{s['avg_seconds']:>8}")
+    print_table(report)
 
-    for mode, data in report.items():
-        wrong = [r for r in data["results"] if r["predicted"] != r["expected"]]
-        for r in wrong:
-            why = r["error"] or f"predicted {r['predicted']}"
-            print(f"[{mode}] 分错: {r['log']} (expected {r['expected']}, {why})")
-            if r["note"]:
-                print(f"         难点: {r['note']}")
+    for name, data in report.items():
+        for r in data["results"]:
+            if r["predicted"] != r["expected"]:
+                why = r["error"] or f"predicted {r['predicted']}"
+                print(f"[{name}] 分错: {r['log']} (expected {r['expected']}, {why})")
+                if r["note"]:
+                    print(f"         难点: {r['note']}")
 
     RESULTS_DIR.mkdir(exist_ok=True)
     out = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}.json"
