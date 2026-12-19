@@ -1,0 +1,86 @@
+2026-12-18T13:00:00.199Z ##[group]Run actions/checkout@v4
+2026-12-18T13:00:00.399Z Syncing repository: acme/service
+2026-12-18T13:00:00.599Z ##[endgroup]
+2026-12-18T13:00:00.799Z ##[group]Run actions/setup-python@v5
+2026-12-18T13:00:00.999Z Successfully set up CPython (3.12.8)
+2026-12-18T13:00:01.199Z ##[endgroup]
+2026-12-18T13:00:01.399Z ##[group]Run pip install -r requirements.txt
+2026-12-18T13:00:01.599Z Successfully installed pytest-8.3.4
+2026-12-18T13:00:01.799Z ##[endgroup]
+2026-12-18T13:00:01.999Z ##[group]Run pytest -q tests/
+2026-12-18T13:00:02.199Z tests/unit/test_module_00.py::test_case_0000 PASSED [  0%]
+2026-12-18T13:00:02.399Z tests/unit/test_module_00.py::test_case_0001 PASSED [  1%]
+2026-12-18T13:00:02.599Z tests/unit/test_module_00.py::test_case_0002 PASSED [  3%]
+2026-12-18T13:00:02.799Z tests/unit/test_module_00.py::test_case_0003 PASSED [  5%]
+2026-12-18T13:00:02.999Z tests/unit/test_module_00.py::test_case_0004 PASSED [  6%]
+2026-12-18T13:00:03.199Z tests/unit/test_module_00.py::test_case_0005 PASSED [  8%]
+2026-12-18T13:00:03.399Z tests/unit/test_module_00.py::test_case_0006 PASSED [ 10%]
+2026-12-18T13:00:03.599Z tests/unit/test_module_00.py::test_case_0007 PASSED [ 11%]
+2026-12-18T13:00:03.799Z tests/unit/test_module_00.py::test_case_0008 PASSED [ 13%]
+2026-12-18T13:00:03.999Z tests/unit/test_module_00.py::test_case_0009 PASSED [ 15%]
+2026-12-18T13:00:04.199Z tests/unit/test_module_00.py::test_case_0010 PASSED [ 16%]
+2026-12-18T13:00:04.399Z tests/unit/test_module_00.py::test_case_0011 PASSED [ 18%]
+2026-12-18T13:00:04.599Z tests/unit/test_module_00.py::test_case_0012 PASSED [ 20%]
+2026-12-18T13:00:04.799Z tests/unit/test_module_00.py::test_case_0013 PASSED [ 21%]
+2026-12-18T13:00:04.999Z tests/unit/test_module_00.py::test_case_0014 PASSED [ 23%]
+2026-12-18T13:00:05.199Z tests/unit/test_module_00.py::test_case_0015 PASSED [ 25%]
+2026-12-18T13:00:05.399Z tests/unit/test_module_00.py::test_case_0016 PASSED [ 26%]
+2026-12-18T13:00:05.599Z tests/unit/test_module_00.py::test_case_0017 PASSED [ 28%]
+2026-12-18T13:00:05.799Z tests/unit/test_module_00.py::test_case_0018 PASSED [ 30%]
+2026-12-18T13:00:05.999Z tests/unit/test_module_00.py::test_case_0019 PASSED [ 31%]
+2026-12-18T13:00:06.199Z tests/unit/test_module_01.py::test_case_0020 PASSED [ 33%]
+2026-12-18T13:00:06.399Z tests/unit/test_module_01.py::test_case_0021 PASSED [ 35%]
+2026-12-18T13:00:06.599Z tests/unit/test_module_01.py::test_case_0022 PASSED [ 36%]
+2026-12-18T13:00:06.799Z tests/unit/test_module_01.py::test_case_0023 PASSED [ 38%]
+2026-12-18T13:00:06.999Z tests/unit/test_module_01.py::test_case_0024 PASSED [ 40%]
+2026-12-18T13:00:07.199Z tests/unit/test_module_01.py::test_case_0025 PASSED [ 41%]
+2026-12-18T13:00:07.399Z tests/unit/test_module_01.py::test_case_0026 PASSED [ 43%]
+2026-12-18T13:00:07.599Z tests/unit/test_module_01.py::test_case_0027 PASSED [ 45%]
+2026-12-18T13:00:07.799Z tests/unit/test_module_01.py::test_case_0028 PASSED [ 46%]
+2026-12-18T13:00:07.999Z tests/unit/test_module_01.py::test_case_0029 PASSED [ 48%]
+2026-12-18T13:00:08.199Z tests/unit/test_module_01.py::test_case_0030 PASSED [ 50%]
+2026-12-18T13:00:08.399Z tests/unit/test_module_01.py::test_case_0031 PASSED [ 51%]
+2026-12-18T13:00:08.599Z tests/unit/test_module_01.py::test_case_0032 PASSED [ 53%]
+2026-12-18T13:00:08.799Z tests/unit/test_module_01.py::test_case_0033 PASSED [ 55%]
+2026-12-18T13:00:08.999Z tests/unit/test_module_01.py::test_case_0034 PASSED [ 56%]
+2026-12-18T13:00:09.199Z tests/unit/test_module_01.py::test_case_0035 PASSED [ 58%]
+2026-12-18T13:00:09.399Z tests/unit/test_module_01.py::test_case_0036 PASSED [ 60%]
+2026-12-18T13:00:09.599Z tests/unit/test_module_01.py::test_case_0037 PASSED [ 61%]
+2026-12-18T13:00:09.799Z tests/unit/test_module_01.py::test_case_0038 PASSED [ 63%]
+2026-12-18T13:00:09.999Z tests/unit/test_module_01.py::test_case_0039 PASSED [ 65%]
+2026-12-18T13:00:10.199Z tests/unit/test_module_02.py::test_case_0040 PASSED [ 66%]
+2026-12-18T13:00:10.399Z tests/unit/test_module_02.py::test_case_0041 PASSED [ 68%]
+2026-12-18T13:00:10.599Z tests/unit/test_module_02.py::test_case_0042 PASSED [ 70%]
+2026-12-18T13:00:10.799Z tests/unit/test_module_02.py::test_case_0043 PASSED [ 71%]
+2026-12-18T13:00:10.999Z tests/unit/test_module_02.py::test_case_0044 PASSED [ 73%]
+2026-12-18T13:00:11.199Z tests/unit/test_module_02.py::test_case_0045 PASSED [ 75%]
+2026-12-18T13:00:11.399Z tests/unit/test_module_02.py::test_case_0046 PASSED [ 76%]
+2026-12-18T13:00:11.599Z tests/unit/test_module_02.py::test_case_0047 PASSED [ 78%]
+2026-12-18T13:00:11.799Z tests/unit/test_module_02.py::test_case_0048 PASSED [ 80%]
+2026-12-18T13:00:11.999Z tests/unit/test_module_02.py::test_case_0049 PASSED [ 81%]
+2026-12-18T13:00:12.199Z tests/unit/test_module_02.py::test_case_0050 PASSED [ 83%]
+2026-12-18T13:00:12.399Z tests/unit/test_module_02.py::test_case_0051 PASSED [ 85%]
+2026-12-18T13:00:12.599Z tests/unit/test_module_02.py::test_case_0052 PASSED [ 86%]
+2026-12-18T13:00:12.799Z tests/unit/test_module_02.py::test_case_0053 PASSED [ 88%]
+2026-12-18T13:00:12.999Z tests/unit/test_module_02.py::test_case_0054 PASSED [ 90%]
+2026-12-18T13:00:13.199Z tests/unit/test_module_02.py::test_case_0055 PASSED [ 91%]
+2026-12-18T13:00:13.399Z tests/unit/test_module_02.py::test_case_0056 PASSED [ 93%]
+2026-12-18T13:00:13.599Z tests/unit/test_module_02.py::test_case_0057 PASSED [ 95%]
+2026-12-18T13:00:13.799Z tests/unit/test_module_02.py::test_case_0058 PASSED [ 96%]
+2026-12-18T13:00:13.999Z tests/unit/test_module_02.py::test_case_0059 PASSED [ 98%]
+2026-12-18T13:00:14.199Z tests/unit/test_tax.py::test_vat_rounding FAILED
+2026-12-18T13:00:14.399Z =================================== FAILURES ===================================
+2026-12-18T13:00:14.599Z >       assert compute_vat(Decimal('19.99'), rate=Decimal('0.2')) == Decimal('4.00')
+2026-12-18T13:00:14.799Z E       AssertionError: assert Decimal('3.99') == Decimal('4.00')
+2026-12-18T13:00:14.999Z tests/unit/test_tax.py:18: AssertionError
+2026-12-18T13:00:15.199Z 1 failed, 60 passed in 2.11s
+2026-12-18T13:00:15.399Z ##[endgroup]
+2026-12-18T13:00:15.599Z ##[error]Process completed with exit code 1.
+2026-12-18T13:00:15.799Z Post job cleanup.
+2026-12-18T13:00:15.999Z ##[group]Post actions/cache@v4
+2026-12-18T13:00:16.199Z ##[warning]Failed to save: Unable to reserve cache with key pip-ubuntu-3f9c, another job may be creating this cache.
+2026-12-18T13:00:16.399Z Error: Unable to delete /home/runner/.cache/pip/http-v2/.tmp: EBUSY: resource busy or locked
+2026-12-18T13:00:16.599Z ##[endgroup]
+2026-12-18T13:00:16.799Z Post job cleanup.
+2026-12-18T13:00:16.999Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-18T13:00:17.199Z Cleaning up orphan processes

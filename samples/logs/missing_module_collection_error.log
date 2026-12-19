@@ -1,0 +1,39 @@
+2026-12-18T10:00:00.199Z ##[group]Run actions/checkout@v4
+2026-12-18T10:00:00.399Z Syncing repository: acme/service
+2026-12-18T10:00:00.599Z ##[endgroup]
+2026-12-18T10:00:00.799Z ##[group]Run actions/setup-python@v5
+2026-12-18T10:00:00.999Z Successfully set up CPython (3.12.8)
+2026-12-18T10:00:01.199Z ##[endgroup]
+2026-12-18T10:00:01.399Z ##[group]Run pip install -r requirements.txt
+2026-12-18T10:00:01.599Z Successfully installed fastapi-0.115.6 httpx-0.28.1 pytest-8.3.4
+2026-12-18T10:00:01.799Z ##[endgroup]
+2026-12-18T10:00:01.999Z ##[group]Run pytest -q
+2026-12-18T10:00:02.199Z ==================================== ERRORS ====================================
+2026-12-18T10:00:02.399Z ____________________ ERROR collecting tests/test_config.py ____________________
+2026-12-18T10:00:02.599Z ImportError while importing test module '/home/runner/work/acme/acme/tests/test_config.py'.
+2026-12-18T10:00:02.799Z tests/test_config.py:3: in <module>
+2026-12-18T10:00:02.999Z     from acme.config import load_config
+2026-12-18T10:00:03.199Z acme/config.py:5: in <module>
+2026-12-18T10:00:03.399Z     import yaml
+2026-12-18T10:00:03.599Z E   ModuleNotFoundError: No module named 'yaml'
+2026-12-18T10:00:03.799Z ____________________ ERROR collecting tests/test_loader.py ____________________
+2026-12-18T10:00:03.999Z ImportError while importing test module '/home/runner/work/acme/acme/tests/test_loader.py'.
+2026-12-18T10:00:04.199Z tests/test_loader.py:3: in <module>
+2026-12-18T10:00:04.399Z     from acme.config import load_config
+2026-12-18T10:00:04.599Z acme/config.py:5: in <module>
+2026-12-18T10:00:04.799Z     import yaml
+2026-12-18T10:00:04.999Z E   ModuleNotFoundError: No module named 'yaml'
+2026-12-18T10:00:05.199Z ____________________ ERROR collecting tests/test_settings.py ____________________
+2026-12-18T10:00:05.399Z ImportError while importing test module '/home/runner/work/acme/acme/tests/test_settings.py'.
+2026-12-18T10:00:05.599Z tests/test_settings.py:3: in <module>
+2026-12-18T10:00:05.799Z     from acme.config import load_config
+2026-12-18T10:00:05.999Z acme/config.py:5: in <module>
+2026-12-18T10:00:06.199Z     import yaml
+2026-12-18T10:00:06.399Z E   ModuleNotFoundError: No module named 'yaml'
+2026-12-18T10:00:06.599Z =========================== short test summary info ============================
+2026-12-18T10:00:06.799Z ERROR tests/test_config.py
+2026-12-18T10:00:06.999Z ERROR tests/test_loader.py
+2026-12-18T10:00:07.199Z ERROR tests/test_settings.py
+2026-12-18T10:00:07.399Z !!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+2026-12-18T10:00:07.599Z 3 errors in 0.84s
+2026-12-18T10:00:07.799Z ##[error]Process completed with exit code 2.

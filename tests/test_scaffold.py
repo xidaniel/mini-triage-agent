@@ -23,3 +23,8 @@ def test_triage_result_validates():
         suggested_next_step="重跑 job",
     )
     assert result.category is Category.INFRA
+
+
+def test_dataset_covers_every_category():
+    labels = {s["expected"] for s in load_dataset()}
+    assert labels == {c.value for c in Category}

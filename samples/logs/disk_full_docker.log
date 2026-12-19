@@ -1,0 +1,24 @@
+2026-12-18T09:00:00.200Z ##[group]Run docker build -t acme/api:ci .
+2026-12-18T09:00:03.200Z #1 [stage-1 1/8] RUN step 1
+2026-12-18T09:00:06.200Z #1 DONE 19.4s
+2026-12-18T09:00:09.200Z #2 [stage-2 2/8] RUN step 2
+2026-12-18T09:00:12.200Z #2 DONE 1.2s
+2026-12-18T09:00:15.200Z #3 [stage-0 3/8] RUN step 3
+2026-12-18T09:00:18.200Z #3 DONE 8.6s
+2026-12-18T09:00:21.200Z #4 [stage-1 4/8] RUN step 4
+2026-12-18T09:00:24.200Z #4 DONE 7.1s
+2026-12-18T09:00:27.200Z #5 [stage-2 5/8] RUN step 5
+2026-12-18T09:00:30.200Z #5 DONE 22.2s
+2026-12-18T09:00:33.200Z #6 [stage-0 6/8] RUN step 6
+2026-12-18T09:00:36.200Z #6 DONE 20.5s
+2026-12-18T09:00:39.200Z #7 [stage-1 7/8] RUN step 7
+2026-12-18T09:00:42.200Z #7 DONE 26.8s
+2026-12-18T09:00:45.200Z #8 [stage-2 8/8] RUN step 8
+2026-12-18T09:00:48.200Z #8 DONE 3.1s
+2026-12-18T09:00:48.400Z #9 [stage-2 9/9] COPY --from=builder /app/.venv /app/.venv
+2026-12-18T09:01:00.400Z #9 ERROR: failed to copy files: copy file range failed: no space left on device
+2026-12-18T09:01:00.600Z ------
+2026-12-18T09:01:00.800Z  > [stage-2 9/9] COPY --from=builder /app/.venv /app/.venv:
+2026-12-18T09:01:01.000Z ------
+2026-12-18T09:01:01.200Z ERROR: failed to solve: failed to compute cache key: failed to export image: write /var/lib/docker/tmp/buildkit-mount1234/layer.tar: no space left on device
+2026-12-18T09:01:01.400Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,28 @@
+2026-12-18T12:00:00.199Z ##[group]Run actions/checkout@v4
+2026-12-18T12:00:00.399Z Syncing repository: acme/service
+2026-12-18T12:00:00.599Z ##[endgroup]
+2026-12-18T12:00:00.799Z ##[group]Run actions/setup-python@v5
+2026-12-18T12:00:00.999Z Successfully set up CPython (3.12.8)
+2026-12-18T12:00:01.199Z ##[endgroup]
+2026-12-18T12:00:01.399Z ##[group]Run pip install -r requirements.txt
+2026-12-18T12:00:01.599Z Successfully installed pytest-8.3.4
+2026-12-18T12:00:01.799Z ##[endgroup]
+2026-12-18T12:00:01.999Z ##[group]Run pytest -q tests/
+2026-12-18T12:00:02.199Z ........................................F.............................. [100%]
+2026-12-18T12:00:02.399Z =================================== FAILURES ===================================
+2026-12-18T12:00:02.599Z ___________________________ test_concurrent_increments ___________________________
+2026-12-18T12:00:02.799Z     def test_concurrent_increments(counter):
+2026-12-18T12:00:02.999Z         with ThreadPoolExecutor(8) as pool:
+2026-12-18T12:00:03.199Z             list(pool.map(lambda _: counter.increment(), range(100)))
+2026-12-18T12:00:03.399Z >       assert counter.value == 100
+2026-12-18T12:00:03.599Z E       assert 99 == 100
+2026-12-18T12:00:03.799Z tests/test_counter.py:41: AssertionError
+2026-12-18T12:00:03.999Z =========================== short test summary info ============================
+2026-12-18T12:00:04.199Z FAILED tests/test_counter.py::test_concurrent_increments - assert 99 == 100
+2026-12-18T12:00:04.399Z 1 failed, 71 passed in 3.02s
+2026-12-18T12:00:04.599Z ##[endgroup]
+2026-12-18T12:00:04.799Z ##[group]Run ./scripts/flaky-report.sh
+2026-12-18T12:00:04.999Z flaky-test-detector: tests/test_counter.py::test_concurrent_increments failed 6 of the last 50 runs on main (12%).
+2026-12-18T12:00:05.199Z flaky-test-detector: this commit only changes docs/CHANGELOG.md
+2026-12-18T12:00:05.399Z ##[endgroup]
+2026-12-18T12:00:05.599Z ##[error]Process completed with exit code 1.
