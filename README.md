@@ -7,7 +7,8 @@
 | 周 | 内容 | 谁来写 | 状态 |
 |---|---|---|---|
 | 1 | 项目骨架 + 最小例子：读一条日志，调一次模型，输出结构化分类 | 已搭好 | ✅ |
-| 2 | 工具（`triage/tools.py`）+ agent 循环（`triage/agent.py`） | Cherry | TODO |
+| 2a | 日志工具（`triage/tools.py`）：看结尾、正则搜索、按行号查看 | 已完成 | ✅ |
+| 2b | agent 循环（`triage/agent.py`） | | TODO |
 | 3 | 评估准确率（`evals/run_eval.py`），对比单次调用和 agent | Cherry | TODO |
 | 之后 | 检索相似历史失败（RAG）、威胁模型、自动开 PR 等 | Cherry | 待定 |
 
@@ -19,7 +20,7 @@ triage/
   schema.py           分类类别和结果的数据结构
   classify.py         第 1 周：单次模型调用的分类器
   __main__.py         命令行入口
-  tools.py            第 2 周 TODO：agent 的工具
+  tools.py            第 2 周：agent 的日志工具
   agent.py            第 2 周 TODO：agent 循环
 evals/
   dataset.jsonl       带标准答案的样本
