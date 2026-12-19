@@ -1,0 +1,14 @@
+2026-12-18T13:20:00.001Z ##[group]Run actions/setup-python@v5
+2026-12-18T13:20:03.512Z Successfully set up CPython (3.12.8)
+2026-12-18T13:20:03.513Z ##[endgroup]
+2026-12-18T13:20:03.520Z ##[group]Run pip install -r requirements-dev.txt
+2026-12-18T13:20:14.880Z Successfully installed mypy-1.13.0 ruff-0.8.4 types-requests-2.32.0.20241016
+2026-12-18T13:20:14.990Z ##[endgroup]
+2026-12-18T13:20:14.995Z ##[group]Run ruff check .
+2026-12-18T13:20:15.402Z All checks passed!
+2026-12-18T13:20:15.403Z ##[endgroup]
+2026-12-18T13:20:15.410Z ##[group]Run mypy src/
+2026-12-18T13:20:21.118Z src/billing/invoice.py:42: error: Argument 1 to "format_amount" has incompatible type "str"; expected "Decimal"  [arg-type]
+2026-12-18T13:20:21.119Z src/billing/invoice.py:57: error: Item "None" of "Customer | None" has no attribute "email"  [union-attr]
+2026-12-18T13:20:21.120Z Found 2 errors in 1 file (checked 38 source files)
+2026-12-18T13:20:21.244Z ##[error]Process completed with exit code 1.

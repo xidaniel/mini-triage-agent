@@ -1,0 +1,719 @@
+2026-12-18T15:00:01.000Z ##[group]Run npm ci
+2026-12-18T15:00:02.000Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory.
+2026-12-18T15:00:03.000Z npm error code ERESOLVE
+2026-12-18T15:00:04.000Z npm error ERESOLVE could not resolve
+2026-12-18T15:00:05.000Z npm error While resolving: @acme/dashboard@2.4.0
+2026-12-18T15:00:06.000Z npm error Found: react@19.0.0
+2026-12-18T15:00:07.000Z npm error Could not resolve dependency:
+2026-12-18T15:00:08.000Z npm error peer react@"^17.0.0 || ^18.0.0" from react-beautiful-dnd@13.1.1
+2026-12-18T15:00:09.000Z npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps
+2026-12-18T15:00:10.000Z ##[endgroup]
+2026-12-18T15:00:11.000Z ##[warning]npm ci failed, continuing with cached node_modules (continue-on-error: true)
+2026-12-18T15:00:12.000Z ##[group]Run npm run build
+2026-12-18T15:00:13.000Z [webpack] asset chunk-000.js 12 KiB [emitted] [minimized]
+2026-12-18T15:00:14.000Z [webpack] asset chunk-001.js 49 KiB [emitted] [minimized]
+2026-12-18T15:00:15.000Z [webpack] asset chunk-002.js 86 KiB [emitted] [minimized]
+2026-12-18T15:00:16.000Z [webpack] asset chunk-003.js 123 KiB [emitted] [minimized]
+2026-12-18T15:00:17.000Z [webpack] asset chunk-004.js 160 KiB [emitted] [minimized]
+2026-12-18T15:00:18.000Z [webpack] asset chunk-005.js 197 KiB [emitted] [minimized]
+2026-12-18T15:00:19.000Z [webpack] asset chunk-006.js 234 KiB [emitted] [minimized]
+2026-12-18T15:00:20.000Z [webpack] asset chunk-007.js 271 KiB [emitted] [minimized]
+2026-12-18T15:00:21.000Z [webpack] asset chunk-008.js 308 KiB [emitted] [minimized]
+2026-12-18T15:00:22.000Z [webpack] asset chunk-009.js 345 KiB [emitted] [minimized]
+2026-12-18T15:00:23.000Z [webpack] asset chunk-010.js 382 KiB [emitted] [minimized]
+2026-12-18T15:00:24.000Z [webpack] asset chunk-011.js 419 KiB [emitted] [minimized]
+2026-12-18T15:00:25.000Z [webpack] asset chunk-012.js 456 KiB [emitted] [minimized]
+2026-12-18T15:00:26.000Z [webpack] asset chunk-013.js 493 KiB [emitted] [minimized]
+2026-12-18T15:00:27.000Z [webpack] asset chunk-014.js 530 KiB [emitted] [minimized]
+2026-12-18T15:00:28.000Z [webpack] asset chunk-015.js 567 KiB [emitted] [minimized]
+2026-12-18T15:00:29.000Z [webpack] asset chunk-016.js 604 KiB [emitted] [minimized]
+2026-12-18T15:00:30.000Z [webpack] asset chunk-017.js 641 KiB [emitted] [minimized]
+2026-12-18T15:00:31.000Z [webpack] asset chunk-018.js 678 KiB [emitted] [minimized]
+2026-12-18T15:00:32.000Z [webpack] asset chunk-019.js 715 KiB [emitted] [minimized]
+2026-12-18T15:00:33.000Z [webpack] asset chunk-020.js 752 KiB [emitted] [minimized]
+2026-12-18T15:00:34.000Z [webpack] asset chunk-021.js 789 KiB [emitted] [minimized]
+2026-12-18T15:00:35.000Z [webpack] asset chunk-022.js 826 KiB [emitted] [minimized]
+2026-12-18T15:00:36.000Z [webpack] asset chunk-023.js 863 KiB [emitted] [minimized]
+2026-12-18T15:00:37.000Z [webpack] asset chunk-024.js 900 KiB [emitted] [minimized]
+2026-12-18T15:00:38.000Z [webpack] asset chunk-025.js 37 KiB [emitted] [minimized]
+2026-12-18T15:00:39.000Z [webpack] asset chunk-026.js 74 KiB [emitted] [minimized]
+2026-12-18T15:00:40.000Z [webpack] asset chunk-027.js 111 KiB [emitted] [minimized]
+2026-12-18T15:00:41.000Z [webpack] asset chunk-028.js 148 KiB [emitted] [minimized]
+2026-12-18T15:00:42.000Z [webpack] asset chunk-029.js 185 KiB [emitted] [minimized]
+2026-12-18T15:00:43.000Z [webpack] asset chunk-030.js 222 KiB [emitted] [minimized]
+2026-12-18T15:00:44.000Z [webpack] asset chunk-031.js 259 KiB [emitted] [minimized]
+2026-12-18T15:00:45.000Z [webpack] asset chunk-032.js 296 KiB [emitted] [minimized]
+2026-12-18T15:00:46.000Z [webpack] asset chunk-033.js 333 KiB [emitted] [minimized]
+2026-12-18T15:00:47.000Z [webpack] asset chunk-034.js 370 KiB [emitted] [minimized]
+2026-12-18T15:00:48.000Z [webpack] asset chunk-035.js 407 KiB [emitted] [minimized]
+2026-12-18T15:00:49.000Z [webpack] asset chunk-036.js 444 KiB [emitted] [minimized]
+2026-12-18T15:00:50.000Z [webpack] asset chunk-037.js 481 KiB [emitted] [minimized]
+2026-12-18T15:00:51.000Z [webpack] asset chunk-038.js 518 KiB [emitted] [minimized]
+2026-12-18T15:00:52.000Z [webpack] asset chunk-039.js 555 KiB [emitted] [minimized]
+2026-12-18T15:00:53.000Z [webpack] asset chunk-040.js 592 KiB [emitted] [minimized]
+2026-12-18T15:00:54.000Z [webpack] asset chunk-041.js 629 KiB [emitted] [minimized]
+2026-12-18T15:00:55.000Z [webpack] asset chunk-042.js 666 KiB [emitted] [minimized]
+2026-12-18T15:00:56.000Z [webpack] asset chunk-043.js 703 KiB [emitted] [minimized]
+2026-12-18T15:00:57.000Z [webpack] asset chunk-044.js 740 KiB [emitted] [minimized]
+2026-12-18T15:00:58.000Z [webpack] asset chunk-045.js 777 KiB [emitted] [minimized]
+2026-12-18T15:00:59.000Z [webpack] asset chunk-046.js 814 KiB [emitted] [minimized]
+2026-12-18T15:01:00.000Z [webpack] asset chunk-047.js 851 KiB [emitted] [minimized]
+2026-12-18T15:01:01.000Z [webpack] asset chunk-048.js 888 KiB [emitted] [minimized]
+2026-12-18T15:01:02.000Z [webpack] asset chunk-049.js 25 KiB [emitted] [minimized]
+2026-12-18T15:01:03.000Z [webpack] asset chunk-050.js 62 KiB [emitted] [minimized]
+2026-12-18T15:01:04.000Z [webpack] asset chunk-051.js 99 KiB [emitted] [minimized]
+2026-12-18T15:01:05.000Z [webpack] asset chunk-052.js 136 KiB [emitted] [minimized]
+2026-12-18T15:01:06.000Z [webpack] asset chunk-053.js 173 KiB [emitted] [minimized]
+2026-12-18T15:01:07.000Z [webpack] asset chunk-054.js 210 KiB [emitted] [minimized]
+2026-12-18T15:01:08.000Z [webpack] asset chunk-055.js 247 KiB [emitted] [minimized]
+2026-12-18T15:01:09.000Z [webpack] asset chunk-056.js 284 KiB [emitted] [minimized]
+2026-12-18T15:01:10.000Z [webpack] asset chunk-057.js 321 KiB [emitted] [minimized]
+2026-12-18T15:01:11.000Z [webpack] asset chunk-058.js 358 KiB [emitted] [minimized]
+2026-12-18T15:01:12.000Z [webpack] asset chunk-059.js 395 KiB [emitted] [minimized]
+2026-12-18T15:01:13.000Z [webpack] asset chunk-060.js 432 KiB [emitted] [minimized]
+2026-12-18T15:01:14.000Z [webpack] asset chunk-061.js 469 KiB [emitted] [minimized]
+2026-12-18T15:01:15.000Z [webpack] asset chunk-062.js 506 KiB [emitted] [minimized]
+2026-12-18T15:01:16.000Z [webpack] asset chunk-063.js 543 KiB [emitted] [minimized]
+2026-12-18T15:01:17.000Z [webpack] asset chunk-064.js 580 KiB [emitted] [minimized]
+2026-12-18T15:01:18.000Z [webpack] asset chunk-065.js 617 KiB [emitted] [minimized]
+2026-12-18T15:01:19.000Z [webpack] asset chunk-066.js 654 KiB [emitted] [minimized]
+2026-12-18T15:01:20.000Z [webpack] asset chunk-067.js 691 KiB [emitted] [minimized]
+2026-12-18T15:01:21.000Z [webpack] asset chunk-068.js 728 KiB [emitted] [minimized]
+2026-12-18T15:01:22.000Z [webpack] asset chunk-069.js 765 KiB [emitted] [minimized]
+2026-12-18T15:01:23.000Z [webpack] asset chunk-070.js 802 KiB [emitted] [minimized]
+2026-12-18T15:01:24.000Z [webpack] asset chunk-071.js 839 KiB [emitted] [minimized]
+2026-12-18T15:01:25.000Z [webpack] asset chunk-072.js 876 KiB [emitted] [minimized]
+2026-12-18T15:01:26.000Z [webpack] asset chunk-073.js 13 KiB [emitted] [minimized]
+2026-12-18T15:01:27.000Z [webpack] asset chunk-074.js 50 KiB [emitted] [minimized]
+2026-12-18T15:01:28.000Z [webpack] asset chunk-075.js 87 KiB [emitted] [minimized]
+2026-12-18T15:01:29.000Z [webpack] asset chunk-076.js 124 KiB [emitted] [minimized]
+2026-12-18T15:01:30.000Z [webpack] asset chunk-077.js 161 KiB [emitted] [minimized]
+2026-12-18T15:01:31.000Z [webpack] asset chunk-078.js 198 KiB [emitted] [minimized]
+2026-12-18T15:01:32.000Z [webpack] asset chunk-079.js 235 KiB [emitted] [minimized]
+2026-12-18T15:01:33.000Z [webpack] asset chunk-080.js 272 KiB [emitted] [minimized]
+2026-12-18T15:01:34.000Z [webpack] asset chunk-081.js 309 KiB [emitted] [minimized]
+2026-12-18T15:01:35.000Z [webpack] asset chunk-082.js 346 KiB [emitted] [minimized]
+2026-12-18T15:01:36.000Z [webpack] asset chunk-083.js 383 KiB [emitted] [minimized]
+2026-12-18T15:01:37.000Z [webpack] asset chunk-084.js 420 KiB [emitted] [minimized]
+2026-12-18T15:01:38.000Z [webpack] asset chunk-085.js 457 KiB [emitted] [minimized]
+2026-12-18T15:01:39.000Z [webpack] asset chunk-086.js 494 KiB [emitted] [minimized]
+2026-12-18T15:01:40.000Z [webpack] asset chunk-087.js 531 KiB [emitted] [minimized]
+2026-12-18T15:01:41.000Z [webpack] asset chunk-088.js 568 KiB [emitted] [minimized]
+2026-12-18T15:01:42.000Z [webpack] asset chunk-089.js 605 KiB [emitted] [minimized]
+2026-12-18T15:01:43.000Z [webpack] asset chunk-090.js 642 KiB [emitted] [minimized]
+2026-12-18T15:01:44.000Z [webpack] asset chunk-091.js 679 KiB [emitted] [minimized]
+2026-12-18T15:01:45.000Z [webpack] asset chunk-092.js 716 KiB [emitted] [minimized]
+2026-12-18T15:01:46.000Z [webpack] asset chunk-093.js 753 KiB [emitted] [minimized]
+2026-12-18T15:01:47.000Z [webpack] asset chunk-094.js 790 KiB [emitted] [minimized]
+2026-12-18T15:01:48.000Z [webpack] asset chunk-095.js 827 KiB [emitted] [minimized]
+2026-12-18T15:01:49.000Z [webpack] asset chunk-096.js 864 KiB [emitted] [minimized]
+2026-12-18T15:01:50.000Z [webpack] asset chunk-097.js 901 KiB [emitted] [minimized]
+2026-12-18T15:01:51.000Z [webpack] asset chunk-098.js 38 KiB [emitted] [minimized]
+2026-12-18T15:01:52.000Z [webpack] asset chunk-099.js 75 KiB [emitted] [minimized]
+2026-12-18T15:01:53.000Z [webpack] asset chunk-100.js 112 KiB [emitted] [minimized]
+2026-12-18T15:01:54.000Z [webpack] asset chunk-101.js 149 KiB [emitted] [minimized]
+2026-12-18T15:01:55.000Z [webpack] asset chunk-102.js 186 KiB [emitted] [minimized]
+2026-12-18T15:01:56.000Z [webpack] asset chunk-103.js 223 KiB [emitted] [minimized]
+2026-12-18T15:01:57.000Z [webpack] asset chunk-104.js 260 KiB [emitted] [minimized]
+2026-12-18T15:01:58.000Z [webpack] asset chunk-105.js 297 KiB [emitted] [minimized]
+2026-12-18T15:01:59.000Z [webpack] asset chunk-106.js 334 KiB [emitted] [minimized]
+2026-12-18T15:02:00.000Z [webpack] asset chunk-107.js 371 KiB [emitted] [minimized]
+2026-12-18T15:02:01.000Z [webpack] asset chunk-108.js 408 KiB [emitted] [minimized]
+2026-12-18T15:02:02.000Z [webpack] asset chunk-109.js 445 KiB [emitted] [minimized]
+2026-12-18T15:02:03.000Z [webpack] asset chunk-110.js 482 KiB [emitted] [minimized]
+2026-12-18T15:02:04.000Z [webpack] asset chunk-111.js 519 KiB [emitted] [minimized]
+2026-12-18T15:02:05.000Z [webpack] asset chunk-112.js 556 KiB [emitted] [minimized]
+2026-12-18T15:02:06.000Z [webpack] asset chunk-113.js 593 KiB [emitted] [minimized]
+2026-12-18T15:02:07.000Z [webpack] asset chunk-114.js 630 KiB [emitted] [minimized]
+2026-12-18T15:02:08.000Z [webpack] asset chunk-115.js 667 KiB [emitted] [minimized]
+2026-12-18T15:02:09.000Z [webpack] asset chunk-116.js 704 KiB [emitted] [minimized]
+2026-12-18T15:02:10.000Z [webpack] asset chunk-117.js 741 KiB [emitted] [minimized]
+2026-12-18T15:02:11.000Z [webpack] asset chunk-118.js 778 KiB [emitted] [minimized]
+2026-12-18T15:02:12.000Z [webpack] asset chunk-119.js 815 KiB [emitted] [minimized]
+2026-12-18T15:02:13.000Z [webpack] asset chunk-120.js 852 KiB [emitted] [minimized]
+2026-12-18T15:02:14.000Z [webpack] asset chunk-121.js 889 KiB [emitted] [minimized]
+2026-12-18T15:02:15.000Z [webpack] asset chunk-122.js 26 KiB [emitted] [minimized]
+2026-12-18T15:02:16.000Z [webpack] asset chunk-123.js 63 KiB [emitted] [minimized]
+2026-12-18T15:02:17.000Z [webpack] asset chunk-124.js 100 KiB [emitted] [minimized]
+2026-12-18T15:02:18.000Z [webpack] asset chunk-125.js 137 KiB [emitted] [minimized]
+2026-12-18T15:02:19.000Z [webpack] asset chunk-126.js 174 KiB [emitted] [minimized]
+2026-12-18T15:02:20.000Z [webpack] asset chunk-127.js 211 KiB [emitted] [minimized]
+2026-12-18T15:02:21.000Z [webpack] asset chunk-128.js 248 KiB [emitted] [minimized]
+2026-12-18T15:02:22.000Z [webpack] asset chunk-129.js 285 KiB [emitted] [minimized]
+2026-12-18T15:02:23.000Z [webpack] asset chunk-130.js 322 KiB [emitted] [minimized]
+2026-12-18T15:02:24.000Z [webpack] asset chunk-131.js 359 KiB [emitted] [minimized]
+2026-12-18T15:02:25.000Z [webpack] asset chunk-132.js 396 KiB [emitted] [minimized]
+2026-12-18T15:02:26.000Z [webpack] asset chunk-133.js 433 KiB [emitted] [minimized]
+2026-12-18T15:02:27.000Z [webpack] asset chunk-134.js 470 KiB [emitted] [minimized]
+2026-12-18T15:02:28.000Z [webpack] asset chunk-135.js 507 KiB [emitted] [minimized]
+2026-12-18T15:02:29.000Z [webpack] asset chunk-136.js 544 KiB [emitted] [minimized]
+2026-12-18T15:02:30.000Z [webpack] asset chunk-137.js 581 KiB [emitted] [minimized]
+2026-12-18T15:02:31.000Z [webpack] asset chunk-138.js 618 KiB [emitted] [minimized]
+2026-12-18T15:02:32.000Z [webpack] asset chunk-139.js 655 KiB [emitted] [minimized]
+2026-12-18T15:02:33.000Z [webpack] asset chunk-140.js 692 KiB [emitted] [minimized]
+2026-12-18T15:02:34.000Z [webpack] asset chunk-141.js 729 KiB [emitted] [minimized]
+2026-12-18T15:02:35.000Z [webpack] asset chunk-142.js 766 KiB [emitted] [minimized]
+2026-12-18T15:02:36.000Z [webpack] asset chunk-143.js 803 KiB [emitted] [minimized]
+2026-12-18T15:02:37.000Z [webpack] asset chunk-144.js 840 KiB [emitted] [minimized]
+2026-12-18T15:02:38.000Z [webpack] asset chunk-145.js 877 KiB [emitted] [minimized]
+2026-12-18T15:02:39.000Z [webpack] asset chunk-146.js 14 KiB [emitted] [minimized]
+2026-12-18T15:02:40.000Z [webpack] asset chunk-147.js 51 KiB [emitted] [minimized]
+2026-12-18T15:02:41.000Z [webpack] asset chunk-148.js 88 KiB [emitted] [minimized]
+2026-12-18T15:02:42.000Z [webpack] asset chunk-149.js 125 KiB [emitted] [minimized]
+2026-12-18T15:02:43.000Z [webpack] asset chunk-150.js 162 KiB [emitted] [minimized]
+2026-12-18T15:02:44.000Z [webpack] asset chunk-151.js 199 KiB [emitted] [minimized]
+2026-12-18T15:02:45.000Z [webpack] asset chunk-152.js 236 KiB [emitted] [minimized]
+2026-12-18T15:02:46.000Z [webpack] asset chunk-153.js 273 KiB [emitted] [minimized]
+2026-12-18T15:02:47.000Z [webpack] asset chunk-154.js 310 KiB [emitted] [minimized]
+2026-12-18T15:02:48.000Z [webpack] asset chunk-155.js 347 KiB [emitted] [minimized]
+2026-12-18T15:02:49.000Z [webpack] asset chunk-156.js 384 KiB [emitted] [minimized]
+2026-12-18T15:02:50.000Z [webpack] asset chunk-157.js 421 KiB [emitted] [minimized]
+2026-12-18T15:02:51.000Z [webpack] asset chunk-158.js 458 KiB [emitted] [minimized]
+2026-12-18T15:02:52.000Z [webpack] asset chunk-159.js 495 KiB [emitted] [minimized]
+2026-12-18T15:02:53.000Z [webpack] asset chunk-160.js 532 KiB [emitted] [minimized]
+2026-12-18T15:02:54.000Z [webpack] asset chunk-161.js 569 KiB [emitted] [minimized]
+2026-12-18T15:02:55.000Z [webpack] asset chunk-162.js 606 KiB [emitted] [minimized]
+2026-12-18T15:02:56.000Z [webpack] asset chunk-163.js 643 KiB [emitted] [minimized]
+2026-12-18T15:02:57.000Z [webpack] asset chunk-164.js 680 KiB [emitted] [minimized]
+2026-12-18T15:02:58.000Z [webpack] asset chunk-165.js 717 KiB [emitted] [minimized]
+2026-12-18T15:02:59.000Z [webpack] asset chunk-166.js 754 KiB [emitted] [minimized]
+2026-12-18T15:03:00.000Z [webpack] asset chunk-167.js 791 KiB [emitted] [minimized]
+2026-12-18T15:03:01.000Z [webpack] asset chunk-168.js 828 KiB [emitted] [minimized]
+2026-12-18T15:03:02.000Z [webpack] asset chunk-169.js 865 KiB [emitted] [minimized]
+2026-12-18T15:03:03.000Z [webpack] asset chunk-170.js 902 KiB [emitted] [minimized]
+2026-12-18T15:03:04.000Z [webpack] asset chunk-171.js 39 KiB [emitted] [minimized]
+2026-12-18T15:03:05.000Z [webpack] asset chunk-172.js 76 KiB [emitted] [minimized]
+2026-12-18T15:03:06.000Z [webpack] asset chunk-173.js 113 KiB [emitted] [minimized]
+2026-12-18T15:03:07.000Z [webpack] asset chunk-174.js 150 KiB [emitted] [minimized]
+2026-12-18T15:03:08.000Z [webpack] asset chunk-175.js 187 KiB [emitted] [minimized]
+2026-12-18T15:03:09.000Z [webpack] asset chunk-176.js 224 KiB [emitted] [minimized]
+2026-12-18T15:03:10.000Z [webpack] asset chunk-177.js 261 KiB [emitted] [minimized]
+2026-12-18T15:03:11.000Z [webpack] asset chunk-178.js 298 KiB [emitted] [minimized]
+2026-12-18T15:03:12.000Z [webpack] asset chunk-179.js 335 KiB [emitted] [minimized]
+2026-12-18T15:03:13.000Z [webpack] asset chunk-180.js 372 KiB [emitted] [minimized]
+2026-12-18T15:03:14.000Z [webpack] asset chunk-181.js 409 KiB [emitted] [minimized]
+2026-12-18T15:03:15.000Z [webpack] asset chunk-182.js 446 KiB [emitted] [minimized]
+2026-12-18T15:03:16.000Z [webpack] asset chunk-183.js 483 KiB [emitted] [minimized]
+2026-12-18T15:03:17.000Z [webpack] asset chunk-184.js 520 KiB [emitted] [minimized]
+2026-12-18T15:03:18.000Z [webpack] asset chunk-185.js 557 KiB [emitted] [minimized]
+2026-12-18T15:03:19.000Z [webpack] asset chunk-186.js 594 KiB [emitted] [minimized]
+2026-12-18T15:03:20.000Z [webpack] asset chunk-187.js 631 KiB [emitted] [minimized]
+2026-12-18T15:03:21.000Z [webpack] asset chunk-188.js 668 KiB [emitted] [minimized]
+2026-12-18T15:03:22.000Z [webpack] asset chunk-189.js 705 KiB [emitted] [minimized]
+2026-12-18T15:03:23.000Z [webpack] asset chunk-190.js 742 KiB [emitted] [minimized]
+2026-12-18T15:03:24.000Z [webpack] asset chunk-191.js 779 KiB [emitted] [minimized]
+2026-12-18T15:03:25.000Z [webpack] asset chunk-192.js 816 KiB [emitted] [minimized]
+2026-12-18T15:03:26.000Z [webpack] asset chunk-193.js 853 KiB [emitted] [minimized]
+2026-12-18T15:03:27.000Z [webpack] asset chunk-194.js 890 KiB [emitted] [minimized]
+2026-12-18T15:03:28.000Z [webpack] asset chunk-195.js 27 KiB [emitted] [minimized]
+2026-12-18T15:03:29.000Z [webpack] asset chunk-196.js 64 KiB [emitted] [minimized]
+2026-12-18T15:03:30.000Z [webpack] asset chunk-197.js 101 KiB [emitted] [minimized]
+2026-12-18T15:03:31.000Z [webpack] asset chunk-198.js 138 KiB [emitted] [minimized]
+2026-12-18T15:03:32.000Z [webpack] asset chunk-199.js 175 KiB [emitted] [minimized]
+2026-12-18T15:03:33.000Z [webpack] asset chunk-200.js 212 KiB [emitted] [minimized]
+2026-12-18T15:03:34.000Z [webpack] asset chunk-201.js 249 KiB [emitted] [minimized]
+2026-12-18T15:03:35.000Z [webpack] asset chunk-202.js 286 KiB [emitted] [minimized]
+2026-12-18T15:03:36.000Z [webpack] asset chunk-203.js 323 KiB [emitted] [minimized]
+2026-12-18T15:03:37.000Z [webpack] asset chunk-204.js 360 KiB [emitted] [minimized]
+2026-12-18T15:03:38.000Z [webpack] asset chunk-205.js 397 KiB [emitted] [minimized]
+2026-12-18T15:03:39.000Z [webpack] asset chunk-206.js 434 KiB [emitted] [minimized]
+2026-12-18T15:03:40.000Z [webpack] asset chunk-207.js 471 KiB [emitted] [minimized]
+2026-12-18T15:03:41.000Z [webpack] asset chunk-208.js 508 KiB [emitted] [minimized]
+2026-12-18T15:03:42.000Z [webpack] asset chunk-209.js 545 KiB [emitted] [minimized]
+2026-12-18T15:03:43.000Z [webpack] asset chunk-210.js 582 KiB [emitted] [minimized]
+2026-12-18T15:03:44.000Z [webpack] asset chunk-211.js 619 KiB [emitted] [minimized]
+2026-12-18T15:03:45.000Z [webpack] asset chunk-212.js 656 KiB [emitted] [minimized]
+2026-12-18T15:03:46.000Z [webpack] asset chunk-213.js 693 KiB [emitted] [minimized]
+2026-12-18T15:03:47.000Z [webpack] asset chunk-214.js 730 KiB [emitted] [minimized]
+2026-12-18T15:03:48.000Z [webpack] asset chunk-215.js 767 KiB [emitted] [minimized]
+2026-12-18T15:03:49.000Z [webpack] asset chunk-216.js 804 KiB [emitted] [minimized]
+2026-12-18T15:03:50.000Z [webpack] asset chunk-217.js 841 KiB [emitted] [minimized]
+2026-12-18T15:03:51.000Z [webpack] asset chunk-218.js 878 KiB [emitted] [minimized]
+2026-12-18T15:03:52.000Z [webpack] asset chunk-219.js 15 KiB [emitted] [minimized]
+2026-12-18T15:03:53.000Z [webpack] asset chunk-220.js 52 KiB [emitted] [minimized]
+2026-12-18T15:03:54.000Z [webpack] asset chunk-221.js 89 KiB [emitted] [minimized]
+2026-12-18T15:03:55.000Z [webpack] asset chunk-222.js 126 KiB [emitted] [minimized]
+2026-12-18T15:03:56.000Z [webpack] asset chunk-223.js 163 KiB [emitted] [minimized]
+2026-12-18T15:03:57.000Z [webpack] asset chunk-224.js 200 KiB [emitted] [minimized]
+2026-12-18T15:03:58.000Z [webpack] asset chunk-225.js 237 KiB [emitted] [minimized]
+2026-12-18T15:03:59.000Z [webpack] asset chunk-226.js 274 KiB [emitted] [minimized]
+2026-12-18T15:04:00.000Z [webpack] asset chunk-227.js 311 KiB [emitted] [minimized]
+2026-12-18T15:04:01.000Z [webpack] asset chunk-228.js 348 KiB [emitted] [minimized]
+2026-12-18T15:04:02.000Z [webpack] asset chunk-229.js 385 KiB [emitted] [minimized]
+2026-12-18T15:04:03.000Z [webpack] asset chunk-230.js 422 KiB [emitted] [minimized]
+2026-12-18T15:04:04.000Z [webpack] asset chunk-231.js 459 KiB [emitted] [minimized]
+2026-12-18T15:04:05.000Z [webpack] asset chunk-232.js 496 KiB [emitted] [minimized]
+2026-12-18T15:04:06.000Z [webpack] asset chunk-233.js 533 KiB [emitted] [minimized]
+2026-12-18T15:04:07.000Z [webpack] asset chunk-234.js 570 KiB [emitted] [minimized]
+2026-12-18T15:04:08.000Z [webpack] asset chunk-235.js 607 KiB [emitted] [minimized]
+2026-12-18T15:04:09.000Z [webpack] asset chunk-236.js 644 KiB [emitted] [minimized]
+2026-12-18T15:04:10.000Z [webpack] asset chunk-237.js 681 KiB [emitted] [minimized]
+2026-12-18T15:04:11.000Z [webpack] asset chunk-238.js 718 KiB [emitted] [minimized]
+2026-12-18T15:04:12.000Z [webpack] asset chunk-239.js 755 KiB [emitted] [minimized]
+2026-12-18T15:04:13.000Z [webpack] asset chunk-240.js 792 KiB [emitted] [minimized]
+2026-12-18T15:04:14.000Z [webpack] asset chunk-241.js 829 KiB [emitted] [minimized]
+2026-12-18T15:04:15.000Z [webpack] asset chunk-242.js 866 KiB [emitted] [minimized]
+2026-12-18T15:04:16.000Z [webpack] asset chunk-243.js 903 KiB [emitted] [minimized]
+2026-12-18T15:04:17.000Z [webpack] asset chunk-244.js 40 KiB [emitted] [minimized]
+2026-12-18T15:04:18.000Z [webpack] asset chunk-245.js 77 KiB [emitted] [minimized]
+2026-12-18T15:04:19.000Z [webpack] asset chunk-246.js 114 KiB [emitted] [minimized]
+2026-12-18T15:04:20.000Z [webpack] asset chunk-247.js 151 KiB [emitted] [minimized]
+2026-12-18T15:04:21.000Z [webpack] asset chunk-248.js 188 KiB [emitted] [minimized]
+2026-12-18T15:04:22.000Z [webpack] asset chunk-249.js 225 KiB [emitted] [minimized]
+2026-12-18T15:04:23.000Z [webpack] asset chunk-250.js 262 KiB [emitted] [minimized]
+2026-12-18T15:04:24.000Z [webpack] asset chunk-251.js 299 KiB [emitted] [minimized]
+2026-12-18T15:04:25.000Z [webpack] asset chunk-252.js 336 KiB [emitted] [minimized]
+2026-12-18T15:04:26.000Z [webpack] asset chunk-253.js 373 KiB [emitted] [minimized]
+2026-12-18T15:04:27.000Z [webpack] asset chunk-254.js 410 KiB [emitted] [minimized]
+2026-12-18T15:04:28.000Z [webpack] asset chunk-255.js 447 KiB [emitted] [minimized]
+2026-12-18T15:04:29.000Z [webpack] asset chunk-256.js 484 KiB [emitted] [minimized]
+2026-12-18T15:04:30.000Z [webpack] asset chunk-257.js 521 KiB [emitted] [minimized]
+2026-12-18T15:04:31.000Z [webpack] asset chunk-258.js 558 KiB [emitted] [minimized]
+2026-12-18T15:04:32.000Z [webpack] asset chunk-259.js 595 KiB [emitted] [minimized]
+2026-12-18T15:04:33.000Z [webpack] asset chunk-260.js 632 KiB [emitted] [minimized]
+2026-12-18T15:04:34.000Z [webpack] asset chunk-261.js 669 KiB [emitted] [minimized]
+2026-12-18T15:04:35.000Z [webpack] asset chunk-262.js 706 KiB [emitted] [minimized]
+2026-12-18T15:04:36.000Z [webpack] asset chunk-263.js 743 KiB [emitted] [minimized]
+2026-12-18T15:04:37.000Z [webpack] asset chunk-264.js 780 KiB [emitted] [minimized]
+2026-12-18T15:04:38.000Z [webpack] asset chunk-265.js 817 KiB [emitted] [minimized]
+2026-12-18T15:04:39.000Z [webpack] asset chunk-266.js 854 KiB [emitted] [minimized]
+2026-12-18T15:04:40.000Z [webpack] asset chunk-267.js 891 KiB [emitted] [minimized]
+2026-12-18T15:04:41.000Z [webpack] asset chunk-268.js 28 KiB [emitted] [minimized]
+2026-12-18T15:04:42.000Z [webpack] asset chunk-269.js 65 KiB [emitted] [minimized]
+2026-12-18T15:04:43.000Z [webpack] asset chunk-270.js 102 KiB [emitted] [minimized]
+2026-12-18T15:04:44.000Z [webpack] asset chunk-271.js 139 KiB [emitted] [minimized]
+2026-12-18T15:04:45.000Z [webpack] asset chunk-272.js 176 KiB [emitted] [minimized]
+2026-12-18T15:04:46.000Z [webpack] asset chunk-273.js 213 KiB [emitted] [minimized]
+2026-12-18T15:04:47.000Z [webpack] asset chunk-274.js 250 KiB [emitted] [minimized]
+2026-12-18T15:04:48.000Z [webpack] asset chunk-275.js 287 KiB [emitted] [minimized]
+2026-12-18T15:04:49.000Z [webpack] asset chunk-276.js 324 KiB [emitted] [minimized]
+2026-12-18T15:04:50.000Z [webpack] asset chunk-277.js 361 KiB [emitted] [minimized]
+2026-12-18T15:04:51.000Z [webpack] asset chunk-278.js 398 KiB [emitted] [minimized]
+2026-12-18T15:04:52.000Z [webpack] asset chunk-279.js 435 KiB [emitted] [minimized]
+2026-12-18T15:04:53.000Z [webpack] asset chunk-280.js 472 KiB [emitted] [minimized]
+2026-12-18T15:04:54.000Z [webpack] asset chunk-281.js 509 KiB [emitted] [minimized]
+2026-12-18T15:04:55.000Z [webpack] asset chunk-282.js 546 KiB [emitted] [minimized]
+2026-12-18T15:04:56.000Z [webpack] asset chunk-283.js 583 KiB [emitted] [minimized]
+2026-12-18T15:04:57.000Z [webpack] asset chunk-284.js 620 KiB [emitted] [minimized]
+2026-12-18T15:04:58.000Z [webpack] asset chunk-285.js 657 KiB [emitted] [minimized]
+2026-12-18T15:04:59.000Z [webpack] asset chunk-286.js 694 KiB [emitted] [minimized]
+2026-12-18T15:05:00.000Z [webpack] asset chunk-287.js 731 KiB [emitted] [minimized]
+2026-12-18T15:05:01.000Z [webpack] asset chunk-288.js 768 KiB [emitted] [minimized]
+2026-12-18T15:05:02.000Z [webpack] asset chunk-289.js 805 KiB [emitted] [minimized]
+2026-12-18T15:05:03.000Z [webpack] asset chunk-290.js 842 KiB [emitted] [minimized]
+2026-12-18T15:05:04.000Z [webpack] asset chunk-291.js 879 KiB [emitted] [minimized]
+2026-12-18T15:05:05.000Z [webpack] asset chunk-292.js 16 KiB [emitted] [minimized]
+2026-12-18T15:05:06.000Z [webpack] asset chunk-293.js 53 KiB [emitted] [minimized]
+2026-12-18T15:05:07.000Z [webpack] asset chunk-294.js 90 KiB [emitted] [minimized]
+2026-12-18T15:05:08.000Z [webpack] asset chunk-295.js 127 KiB [emitted] [minimized]
+2026-12-18T15:05:09.000Z [webpack] asset chunk-296.js 164 KiB [emitted] [minimized]
+2026-12-18T15:05:10.000Z [webpack] asset chunk-297.js 201 KiB [emitted] [minimized]
+2026-12-18T15:05:11.000Z [webpack] asset chunk-298.js 238 KiB [emitted] [minimized]
+2026-12-18T15:05:12.000Z [webpack] asset chunk-299.js 275 KiB [emitted] [minimized]
+2026-12-18T15:05:13.000Z [webpack] asset chunk-300.js 312 KiB [emitted] [minimized]
+2026-12-18T15:05:14.000Z [webpack] asset chunk-301.js 349 KiB [emitted] [minimized]
+2026-12-18T15:05:15.000Z [webpack] asset chunk-302.js 386 KiB [emitted] [minimized]
+2026-12-18T15:05:16.000Z [webpack] asset chunk-303.js 423 KiB [emitted] [minimized]
+2026-12-18T15:05:17.000Z [webpack] asset chunk-304.js 460 KiB [emitted] [minimized]
+2026-12-18T15:05:18.000Z [webpack] asset chunk-305.js 497 KiB [emitted] [minimized]
+2026-12-18T15:05:19.000Z [webpack] asset chunk-306.js 534 KiB [emitted] [minimized]
+2026-12-18T15:05:20.000Z [webpack] asset chunk-307.js 571 KiB [emitted] [minimized]
+2026-12-18T15:05:21.000Z [webpack] asset chunk-308.js 608 KiB [emitted] [minimized]
+2026-12-18T15:05:22.000Z [webpack] asset chunk-309.js 645 KiB [emitted] [minimized]
+2026-12-18T15:05:23.000Z [webpack] asset chunk-310.js 682 KiB [emitted] [minimized]
+2026-12-18T15:05:24.000Z [webpack] asset chunk-311.js 719 KiB [emitted] [minimized]
+2026-12-18T15:05:25.000Z [webpack] asset chunk-312.js 756 KiB [emitted] [minimized]
+2026-12-18T15:05:26.000Z [webpack] asset chunk-313.js 793 KiB [emitted] [minimized]
+2026-12-18T15:05:27.000Z [webpack] asset chunk-314.js 830 KiB [emitted] [minimized]
+2026-12-18T15:05:28.000Z [webpack] asset chunk-315.js 867 KiB [emitted] [minimized]
+2026-12-18T15:05:29.000Z [webpack] asset chunk-316.js 904 KiB [emitted] [minimized]
+2026-12-18T15:05:30.000Z [webpack] asset chunk-317.js 41 KiB [emitted] [minimized]
+2026-12-18T15:05:31.000Z [webpack] asset chunk-318.js 78 KiB [emitted] [minimized]
+2026-12-18T15:05:32.000Z [webpack] asset chunk-319.js 115 KiB [emitted] [minimized]
+2026-12-18T15:05:33.000Z [webpack] asset chunk-320.js 152 KiB [emitted] [minimized]
+2026-12-18T15:05:34.000Z [webpack] asset chunk-321.js 189 KiB [emitted] [minimized]
+2026-12-18T15:05:35.000Z [webpack] asset chunk-322.js 226 KiB [emitted] [minimized]
+2026-12-18T15:05:36.000Z [webpack] asset chunk-323.js 263 KiB [emitted] [minimized]
+2026-12-18T15:05:37.000Z [webpack] asset chunk-324.js 300 KiB [emitted] [minimized]
+2026-12-18T15:05:38.000Z [webpack] asset chunk-325.js 337 KiB [emitted] [minimized]
+2026-12-18T15:05:39.000Z [webpack] asset chunk-326.js 374 KiB [emitted] [minimized]
+2026-12-18T15:05:40.000Z [webpack] asset chunk-327.js 411 KiB [emitted] [minimized]
+2026-12-18T15:05:41.000Z [webpack] asset chunk-328.js 448 KiB [emitted] [minimized]
+2026-12-18T15:05:42.000Z [webpack] asset chunk-329.js 485 KiB [emitted] [minimized]
+2026-12-18T15:05:43.000Z [webpack] asset chunk-330.js 522 KiB [emitted] [minimized]
+2026-12-18T15:05:44.000Z [webpack] asset chunk-331.js 559 KiB [emitted] [minimized]
+2026-12-18T15:05:45.000Z [webpack] asset chunk-332.js 596 KiB [emitted] [minimized]
+2026-12-18T15:05:46.000Z [webpack] asset chunk-333.js 633 KiB [emitted] [minimized]
+2026-12-18T15:05:47.000Z [webpack] asset chunk-334.js 670 KiB [emitted] [minimized]
+2026-12-18T15:05:48.000Z [webpack] asset chunk-335.js 707 KiB [emitted] [minimized]
+2026-12-18T15:05:49.000Z [webpack] asset chunk-336.js 744 KiB [emitted] [minimized]
+2026-12-18T15:05:50.000Z [webpack] asset chunk-337.js 781 KiB [emitted] [minimized]
+2026-12-18T15:05:51.000Z [webpack] asset chunk-338.js 818 KiB [emitted] [minimized]
+2026-12-18T15:05:52.000Z [webpack] asset chunk-339.js 855 KiB [emitted] [minimized]
+2026-12-18T15:05:53.000Z [webpack] asset chunk-340.js 892 KiB [emitted] [minimized]
+2026-12-18T15:05:54.000Z [webpack] asset chunk-341.js 29 KiB [emitted] [minimized]
+2026-12-18T15:05:55.000Z [webpack] asset chunk-342.js 66 KiB [emitted] [minimized]
+2026-12-18T15:05:56.000Z [webpack] asset chunk-343.js 103 KiB [emitted] [minimized]
+2026-12-18T15:05:57.000Z [webpack] asset chunk-344.js 140 KiB [emitted] [minimized]
+2026-12-18T15:05:58.000Z [webpack] asset chunk-345.js 177 KiB [emitted] [minimized]
+2026-12-18T15:05:59.000Z [webpack] asset chunk-346.js 214 KiB [emitted] [minimized]
+2026-12-18T15:06:00.000Z [webpack] asset chunk-347.js 251 KiB [emitted] [minimized]
+2026-12-18T15:06:01.000Z [webpack] asset chunk-348.js 288 KiB [emitted] [minimized]
+2026-12-18T15:06:02.000Z [webpack] asset chunk-349.js 325 KiB [emitted] [minimized]
+2026-12-18T15:06:03.000Z [webpack] asset chunk-350.js 362 KiB [emitted] [minimized]
+2026-12-18T15:06:04.000Z [webpack] asset chunk-351.js 399 KiB [emitted] [minimized]
+2026-12-18T15:06:05.000Z [webpack] asset chunk-352.js 436 KiB [emitted] [minimized]
+2026-12-18T15:06:06.000Z [webpack] asset chunk-353.js 473 KiB [emitted] [minimized]
+2026-12-18T15:06:07.000Z [webpack] asset chunk-354.js 510 KiB [emitted] [minimized]
+2026-12-18T15:06:08.000Z [webpack] asset chunk-355.js 547 KiB [emitted] [minimized]
+2026-12-18T15:06:09.000Z [webpack] asset chunk-356.js 584 KiB [emitted] [minimized]
+2026-12-18T15:06:10.000Z [webpack] asset chunk-357.js 621 KiB [emitted] [minimized]
+2026-12-18T15:06:11.000Z [webpack] asset chunk-358.js 658 KiB [emitted] [minimized]
+2026-12-18T15:06:12.000Z [webpack] asset chunk-359.js 695 KiB [emitted] [minimized]
+2026-12-18T15:06:13.000Z [webpack] asset chunk-360.js 732 KiB [emitted] [minimized]
+2026-12-18T15:06:14.000Z [webpack] asset chunk-361.js 769 KiB [emitted] [minimized]
+2026-12-18T15:06:15.000Z [webpack] asset chunk-362.js 806 KiB [emitted] [minimized]
+2026-12-18T15:06:16.000Z [webpack] asset chunk-363.js 843 KiB [emitted] [minimized]
+2026-12-18T15:06:17.000Z [webpack] asset chunk-364.js 880 KiB [emitted] [minimized]
+2026-12-18T15:06:18.000Z [webpack] asset chunk-365.js 17 KiB [emitted] [minimized]
+2026-12-18T15:06:19.000Z [webpack] asset chunk-366.js 54 KiB [emitted] [minimized]
+2026-12-18T15:06:20.000Z [webpack] asset chunk-367.js 91 KiB [emitted] [minimized]
+2026-12-18T15:06:21.000Z [webpack] asset chunk-368.js 128 KiB [emitted] [minimized]
+2026-12-18T15:06:22.000Z [webpack] asset chunk-369.js 165 KiB [emitted] [minimized]
+2026-12-18T15:06:23.000Z [webpack] asset chunk-370.js 202 KiB [emitted] [minimized]
+2026-12-18T15:06:24.000Z [webpack] asset chunk-371.js 239 KiB [emitted] [minimized]
+2026-12-18T15:06:25.000Z [webpack] asset chunk-372.js 276 KiB [emitted] [minimized]
+2026-12-18T15:06:26.000Z [webpack] asset chunk-373.js 313 KiB [emitted] [minimized]
+2026-12-18T15:06:27.000Z [webpack] asset chunk-374.js 350 KiB [emitted] [minimized]
+2026-12-18T15:06:28.000Z [webpack] asset chunk-375.js 387 KiB [emitted] [minimized]
+2026-12-18T15:06:29.000Z [webpack] asset chunk-376.js 424 KiB [emitted] [minimized]
+2026-12-18T15:06:30.000Z [webpack] asset chunk-377.js 461 KiB [emitted] [minimized]
+2026-12-18T15:06:31.000Z [webpack] asset chunk-378.js 498 KiB [emitted] [minimized]
+2026-12-18T15:06:32.000Z [webpack] asset chunk-379.js 535 KiB [emitted] [minimized]
+2026-12-18T15:06:33.000Z [webpack] asset chunk-380.js 572 KiB [emitted] [minimized]
+2026-12-18T15:06:34.000Z [webpack] asset chunk-381.js 609 KiB [emitted] [minimized]
+2026-12-18T15:06:35.000Z [webpack] asset chunk-382.js 646 KiB [emitted] [minimized]
+2026-12-18T15:06:36.000Z [webpack] asset chunk-383.js 683 KiB [emitted] [minimized]
+2026-12-18T15:06:37.000Z [webpack] asset chunk-384.js 720 KiB [emitted] [minimized]
+2026-12-18T15:06:38.000Z [webpack] asset chunk-385.js 757 KiB [emitted] [minimized]
+2026-12-18T15:06:39.000Z [webpack] asset chunk-386.js 794 KiB [emitted] [minimized]
+2026-12-18T15:06:40.000Z [webpack] asset chunk-387.js 831 KiB [emitted] [minimized]
+2026-12-18T15:06:41.000Z [webpack] asset chunk-388.js 868 KiB [emitted] [minimized]
+2026-12-18T15:06:42.000Z [webpack] asset chunk-389.js 905 KiB [emitted] [minimized]
+2026-12-18T15:06:43.000Z [webpack] asset chunk-390.js 42 KiB [emitted] [minimized]
+2026-12-18T15:06:44.000Z [webpack] asset chunk-391.js 79 KiB [emitted] [minimized]
+2026-12-18T15:06:45.000Z [webpack] asset chunk-392.js 116 KiB [emitted] [minimized]
+2026-12-18T15:06:46.000Z [webpack] asset chunk-393.js 153 KiB [emitted] [minimized]
+2026-12-18T15:06:47.000Z [webpack] asset chunk-394.js 190 KiB [emitted] [minimized]
+2026-12-18T15:06:48.000Z [webpack] asset chunk-395.js 227 KiB [emitted] [minimized]
+2026-12-18T15:06:49.000Z [webpack] asset chunk-396.js 264 KiB [emitted] [minimized]
+2026-12-18T15:06:50.000Z [webpack] asset chunk-397.js 301 KiB [emitted] [minimized]
+2026-12-18T15:06:51.000Z [webpack] asset chunk-398.js 338 KiB [emitted] [minimized]
+2026-12-18T15:06:52.000Z [webpack] asset chunk-399.js 375 KiB [emitted] [minimized]
+2026-12-18T15:06:53.000Z ##[endgroup]
+2026-12-18T15:06:54.000Z ##[group]Run npm test
+2026-12-18T15:06:55.000Z  PASS  src/components/Widget000.test.tsx
+2026-12-18T15:06:56.000Z  PASS  src/components/Widget001.test.tsx
+2026-12-18T15:06:57.000Z  PASS  src/components/Widget002.test.tsx
+2026-12-18T15:06:58.000Z  PASS  src/components/Widget003.test.tsx
+2026-12-18T15:06:59.000Z  PASS  src/components/Widget004.test.tsx
+2026-12-18T15:07:00.000Z  PASS  src/components/Widget005.test.tsx
+2026-12-18T15:07:01.000Z  PASS  src/components/Widget006.test.tsx
+2026-12-18T15:07:02.000Z  PASS  src/components/Widget007.test.tsx
+2026-12-18T15:07:03.000Z  PASS  src/components/Widget008.test.tsx
+2026-12-18T15:07:04.000Z  PASS  src/components/Widget009.test.tsx
+2026-12-18T15:07:05.000Z  PASS  src/components/Widget010.test.tsx
+2026-12-18T15:07:06.000Z  PASS  src/components/Widget011.test.tsx
+2026-12-18T15:07:07.000Z  PASS  src/components/Widget012.test.tsx
+2026-12-18T15:07:08.000Z  PASS  src/components/Widget013.test.tsx
+2026-12-18T15:07:09.000Z  PASS  src/components/Widget014.test.tsx
+2026-12-18T15:07:10.000Z  PASS  src/components/Widget015.test.tsx
+2026-12-18T15:07:11.000Z  PASS  src/components/Widget016.test.tsx
+2026-12-18T15:07:12.000Z  PASS  src/components/Widget017.test.tsx
+2026-12-18T15:07:13.000Z  PASS  src/components/Widget018.test.tsx
+2026-12-18T15:07:14.000Z  PASS  src/components/Widget019.test.tsx
+2026-12-18T15:07:15.000Z  PASS  src/components/Widget020.test.tsx
+2026-12-18T15:07:16.000Z  PASS  src/components/Widget021.test.tsx
+2026-12-18T15:07:17.000Z  PASS  src/components/Widget022.test.tsx
+2026-12-18T15:07:18.000Z  PASS  src/components/Widget023.test.tsx
+2026-12-18T15:07:19.000Z  PASS  src/components/Widget024.test.tsx
+2026-12-18T15:07:20.000Z  PASS  src/components/Widget025.test.tsx
+2026-12-18T15:07:21.000Z  PASS  src/components/Widget026.test.tsx
+2026-12-18T15:07:22.000Z  PASS  src/components/Widget027.test.tsx
+2026-12-18T15:07:23.000Z  PASS  src/components/Widget028.test.tsx
+2026-12-18T15:07:24.000Z  PASS  src/components/Widget029.test.tsx
+2026-12-18T15:07:25.000Z  PASS  src/components/Widget030.test.tsx
+2026-12-18T15:07:26.000Z  PASS  src/components/Widget031.test.tsx
+2026-12-18T15:07:27.000Z  PASS  src/components/Widget032.test.tsx
+2026-12-18T15:07:28.000Z  PASS  src/components/Widget033.test.tsx
+2026-12-18T15:07:29.000Z  PASS  src/components/Widget034.test.tsx
+2026-12-18T15:07:30.000Z  PASS  src/components/Widget035.test.tsx
+2026-12-18T15:07:31.000Z  PASS  src/components/Widget036.test.tsx
+2026-12-18T15:07:32.000Z  PASS  src/components/Widget037.test.tsx
+2026-12-18T15:07:33.000Z  PASS  src/components/Widget038.test.tsx
+2026-12-18T15:07:34.000Z  PASS  src/components/Widget039.test.tsx
+2026-12-18T15:07:35.000Z  PASS  src/components/Widget040.test.tsx
+2026-12-18T15:07:36.000Z  PASS  src/components/Widget041.test.tsx
+2026-12-18T15:07:37.000Z  PASS  src/components/Widget042.test.tsx
+2026-12-18T15:07:38.000Z  PASS  src/components/Widget043.test.tsx
+2026-12-18T15:07:39.000Z  PASS  src/components/Widget044.test.tsx
+2026-12-18T15:07:40.000Z  PASS  src/components/Widget045.test.tsx
+2026-12-18T15:07:41.000Z  PASS  src/components/Widget046.test.tsx
+2026-12-18T15:07:42.000Z  PASS  src/components/Widget047.test.tsx
+2026-12-18T15:07:43.000Z  PASS  src/components/Widget048.test.tsx
+2026-12-18T15:07:44.000Z  PASS  src/components/Widget049.test.tsx
+2026-12-18T15:07:45.000Z  PASS  src/components/Widget050.test.tsx
+2026-12-18T15:07:46.000Z  PASS  src/components/Widget051.test.tsx
+2026-12-18T15:07:47.000Z  PASS  src/components/Widget052.test.tsx
+2026-12-18T15:07:48.000Z  PASS  src/components/Widget053.test.tsx
+2026-12-18T15:07:49.000Z  PASS  src/components/Widget054.test.tsx
+2026-12-18T15:07:50.000Z  PASS  src/components/Widget055.test.tsx
+2026-12-18T15:07:51.000Z  PASS  src/components/Widget056.test.tsx
+2026-12-18T15:07:52.000Z  PASS  src/components/Widget057.test.tsx
+2026-12-18T15:07:53.000Z  PASS  src/components/Widget058.test.tsx
+2026-12-18T15:07:54.000Z  PASS  src/components/Widget059.test.tsx
+2026-12-18T15:07:55.000Z  PASS  src/components/Widget060.test.tsx
+2026-12-18T15:07:56.000Z  PASS  src/components/Widget061.test.tsx
+2026-12-18T15:07:57.000Z  PASS  src/components/Widget062.test.tsx
+2026-12-18T15:07:58.000Z  PASS  src/components/Widget063.test.tsx
+2026-12-18T15:07:59.000Z  PASS  src/components/Widget064.test.tsx
+2026-12-18T15:08:00.000Z  PASS  src/components/Widget065.test.tsx
+2026-12-18T15:08:01.000Z  PASS  src/components/Widget066.test.tsx
+2026-12-18T15:08:02.000Z  PASS  src/components/Widget067.test.tsx
+2026-12-18T15:08:03.000Z  PASS  src/components/Widget068.test.tsx
+2026-12-18T15:08:04.000Z  PASS  src/components/Widget069.test.tsx
+2026-12-18T15:08:05.000Z  PASS  src/components/Widget070.test.tsx
+2026-12-18T15:08:06.000Z  PASS  src/components/Widget071.test.tsx
+2026-12-18T15:08:07.000Z  PASS  src/components/Widget072.test.tsx
+2026-12-18T15:08:08.000Z  PASS  src/components/Widget073.test.tsx
+2026-12-18T15:08:09.000Z  PASS  src/components/Widget074.test.tsx
+2026-12-18T15:08:10.000Z  PASS  src/components/Widget075.test.tsx
+2026-12-18T15:08:11.000Z  PASS  src/components/Widget076.test.tsx
+2026-12-18T15:08:12.000Z  PASS  src/components/Widget077.test.tsx
+2026-12-18T15:08:13.000Z  PASS  src/components/Widget078.test.tsx
+2026-12-18T15:08:14.000Z  PASS  src/components/Widget079.test.tsx
+2026-12-18T15:08:15.000Z  PASS  src/components/Widget080.test.tsx
+2026-12-18T15:08:16.000Z  PASS  src/components/Widget081.test.tsx
+2026-12-18T15:08:17.000Z  PASS  src/components/Widget082.test.tsx
+2026-12-18T15:08:18.000Z  PASS  src/components/Widget083.test.tsx
+2026-12-18T15:08:19.000Z  PASS  src/components/Widget084.test.tsx
+2026-12-18T15:08:20.000Z  PASS  src/components/Widget085.test.tsx
+2026-12-18T15:08:21.000Z  PASS  src/components/Widget086.test.tsx
+2026-12-18T15:08:22.000Z  PASS  src/components/Widget087.test.tsx
+2026-12-18T15:08:23.000Z  PASS  src/components/Widget088.test.tsx
+2026-12-18T15:08:24.000Z  PASS  src/components/Widget089.test.tsx
+2026-12-18T15:08:25.000Z  PASS  src/components/Widget090.test.tsx
+2026-12-18T15:08:26.000Z  PASS  src/components/Widget091.test.tsx
+2026-12-18T15:08:27.000Z  PASS  src/components/Widget092.test.tsx
+2026-12-18T15:08:28.000Z  PASS  src/components/Widget093.test.tsx
+2026-12-18T15:08:29.000Z  PASS  src/components/Widget094.test.tsx
+2026-12-18T15:08:30.000Z  PASS  src/components/Widget095.test.tsx
+2026-12-18T15:08:31.000Z  PASS  src/components/Widget096.test.tsx
+2026-12-18T15:08:32.000Z  PASS  src/components/Widget097.test.tsx
+2026-12-18T15:08:33.000Z  PASS  src/components/Widget098.test.tsx
+2026-12-18T15:08:34.000Z  PASS  src/components/Widget099.test.tsx
+2026-12-18T15:08:35.000Z  PASS  src/components/Widget100.test.tsx
+2026-12-18T15:08:36.000Z  PASS  src/components/Widget101.test.tsx
+2026-12-18T15:08:37.000Z  PASS  src/components/Widget102.test.tsx
+2026-12-18T15:08:38.000Z  PASS  src/components/Widget103.test.tsx
+2026-12-18T15:08:39.000Z  PASS  src/components/Widget104.test.tsx
+2026-12-18T15:08:40.000Z  PASS  src/components/Widget105.test.tsx
+2026-12-18T15:08:41.000Z  PASS  src/components/Widget106.test.tsx
+2026-12-18T15:08:42.000Z  PASS  src/components/Widget107.test.tsx
+2026-12-18T15:08:43.000Z  PASS  src/components/Widget108.test.tsx
+2026-12-18T15:08:44.000Z  PASS  src/components/Widget109.test.tsx
+2026-12-18T15:08:45.000Z  PASS  src/components/Widget110.test.tsx
+2026-12-18T15:08:46.000Z  PASS  src/components/Widget111.test.tsx
+2026-12-18T15:08:47.000Z  PASS  src/components/Widget112.test.tsx
+2026-12-18T15:08:48.000Z  PASS  src/components/Widget113.test.tsx
+2026-12-18T15:08:49.000Z  PASS  src/components/Widget114.test.tsx
+2026-12-18T15:08:50.000Z  PASS  src/components/Widget115.test.tsx
+2026-12-18T15:08:51.000Z  PASS  src/components/Widget116.test.tsx
+2026-12-18T15:08:52.000Z  PASS  src/components/Widget117.test.tsx
+2026-12-18T15:08:53.000Z  PASS  src/components/Widget118.test.tsx
+2026-12-18T15:08:54.000Z  PASS  src/components/Widget119.test.tsx
+2026-12-18T15:08:55.000Z  PASS  src/components/Widget120.test.tsx
+2026-12-18T15:08:56.000Z  PASS  src/components/Widget121.test.tsx
+2026-12-18T15:08:57.000Z  PASS  src/components/Widget122.test.tsx
+2026-12-18T15:08:58.000Z  PASS  src/components/Widget123.test.tsx
+2026-12-18T15:08:59.000Z  PASS  src/components/Widget124.test.tsx
+2026-12-18T15:09:00.000Z  PASS  src/components/Widget125.test.tsx
+2026-12-18T15:09:01.000Z  PASS  src/components/Widget126.test.tsx
+2026-12-18T15:09:02.000Z  PASS  src/components/Widget127.test.tsx
+2026-12-18T15:09:03.000Z  PASS  src/components/Widget128.test.tsx
+2026-12-18T15:09:04.000Z  PASS  src/components/Widget129.test.tsx
+2026-12-18T15:09:05.000Z  PASS  src/components/Widget130.test.tsx
+2026-12-18T15:09:06.000Z  PASS  src/components/Widget131.test.tsx
+2026-12-18T15:09:07.000Z  PASS  src/components/Widget132.test.tsx
+2026-12-18T15:09:08.000Z  PASS  src/components/Widget133.test.tsx
+2026-12-18T15:09:09.000Z  PASS  src/components/Widget134.test.tsx
+2026-12-18T15:09:10.000Z  PASS  src/components/Widget135.test.tsx
+2026-12-18T15:09:11.000Z  PASS  src/components/Widget136.test.tsx
+2026-12-18T15:09:12.000Z  PASS  src/components/Widget137.test.tsx
+2026-12-18T15:09:13.000Z  PASS  src/components/Widget138.test.tsx
+2026-12-18T15:09:14.000Z  PASS  src/components/Widget139.test.tsx
+2026-12-18T15:09:15.000Z  PASS  src/components/Widget140.test.tsx
+2026-12-18T15:09:16.000Z  PASS  src/components/Widget141.test.tsx
+2026-12-18T15:09:17.000Z  PASS  src/components/Widget142.test.tsx
+2026-12-18T15:09:18.000Z  PASS  src/components/Widget143.test.tsx
+2026-12-18T15:09:19.000Z  PASS  src/components/Widget144.test.tsx
+2026-12-18T15:09:20.000Z  PASS  src/components/Widget145.test.tsx
+2026-12-18T15:09:21.000Z  PASS  src/components/Widget146.test.tsx
+2026-12-18T15:09:22.000Z  PASS  src/components/Widget147.test.tsx
+2026-12-18T15:09:23.000Z  PASS  src/components/Widget148.test.tsx
+2026-12-18T15:09:24.000Z  PASS  src/components/Widget149.test.tsx
+2026-12-18T15:09:25.000Z  PASS  src/components/Widget150.test.tsx
+2026-12-18T15:09:26.000Z  PASS  src/components/Widget151.test.tsx
+2026-12-18T15:09:27.000Z  PASS  src/components/Widget152.test.tsx
+2026-12-18T15:09:28.000Z  PASS  src/components/Widget153.test.tsx
+2026-12-18T15:09:29.000Z  PASS  src/components/Widget154.test.tsx
+2026-12-18T15:09:30.000Z  PASS  src/components/Widget155.test.tsx
+2026-12-18T15:09:31.000Z  PASS  src/components/Widget156.test.tsx
+2026-12-18T15:09:32.000Z  PASS  src/components/Widget157.test.tsx
+2026-12-18T15:09:33.000Z  PASS  src/components/Widget158.test.tsx
+2026-12-18T15:09:34.000Z  PASS  src/components/Widget159.test.tsx
+2026-12-18T15:09:35.000Z  PASS  src/components/Widget160.test.tsx
+2026-12-18T15:09:36.000Z  PASS  src/components/Widget161.test.tsx
+2026-12-18T15:09:37.000Z  PASS  src/components/Widget162.test.tsx
+2026-12-18T15:09:38.000Z  PASS  src/components/Widget163.test.tsx
+2026-12-18T15:09:39.000Z  PASS  src/components/Widget164.test.tsx
+2026-12-18T15:09:40.000Z  PASS  src/components/Widget165.test.tsx
+2026-12-18T15:09:41.000Z  PASS  src/components/Widget166.test.tsx
+2026-12-18T15:09:42.000Z  PASS  src/components/Widget167.test.tsx
+2026-12-18T15:09:43.000Z  PASS  src/components/Widget168.test.tsx
+2026-12-18T15:09:44.000Z  PASS  src/components/Widget169.test.tsx
+2026-12-18T15:09:45.000Z  PASS  src/components/Widget170.test.tsx
+2026-12-18T15:09:46.000Z  PASS  src/components/Widget171.test.tsx
+2026-12-18T15:09:47.000Z  PASS  src/components/Widget172.test.tsx
+2026-12-18T15:09:48.000Z  PASS  src/components/Widget173.test.tsx
+2026-12-18T15:09:49.000Z  PASS  src/components/Widget174.test.tsx
+2026-12-18T15:09:50.000Z  PASS  src/components/Widget175.test.tsx
+2026-12-18T15:09:51.000Z  PASS  src/components/Widget176.test.tsx
+2026-12-18T15:09:52.000Z  PASS  src/components/Widget177.test.tsx
+2026-12-18T15:09:53.000Z  PASS  src/components/Widget178.test.tsx
+2026-12-18T15:09:54.000Z  PASS  src/components/Widget179.test.tsx
+2026-12-18T15:09:55.000Z  PASS  src/components/Widget180.test.tsx
+2026-12-18T15:09:56.000Z  PASS  src/components/Widget181.test.tsx
+2026-12-18T15:09:57.000Z  PASS  src/components/Widget182.test.tsx
+2026-12-18T15:09:58.000Z  PASS  src/components/Widget183.test.tsx
+2026-12-18T15:09:59.000Z  PASS  src/components/Widget184.test.tsx
+2026-12-18T15:10:00.000Z  PASS  src/components/Widget185.test.tsx
+2026-12-18T15:10:01.000Z  PASS  src/components/Widget186.test.tsx
+2026-12-18T15:10:02.000Z  PASS  src/components/Widget187.test.tsx
+2026-12-18T15:10:03.000Z  PASS  src/components/Widget188.test.tsx
+2026-12-18T15:10:04.000Z  PASS  src/components/Widget189.test.tsx
+2026-12-18T15:10:05.000Z  PASS  src/components/Widget190.test.tsx
+2026-12-18T15:10:06.000Z  PASS  src/components/Widget191.test.tsx
+2026-12-18T15:10:07.000Z  PASS  src/components/Widget192.test.tsx
+2026-12-18T15:10:08.000Z  PASS  src/components/Widget193.test.tsx
+2026-12-18T15:10:09.000Z  PASS  src/components/Widget194.test.tsx
+2026-12-18T15:10:10.000Z  PASS  src/components/Widget195.test.tsx
+2026-12-18T15:10:11.000Z  PASS  src/components/Widget196.test.tsx
+2026-12-18T15:10:12.000Z  PASS  src/components/Widget197.test.tsx
+2026-12-18T15:10:13.000Z  PASS  src/components/Widget198.test.tsx
+2026-12-18T15:10:14.000Z  PASS  src/components/Widget199.test.tsx
+2026-12-18T15:10:15.000Z  PASS  src/components/Widget200.test.tsx
+2026-12-18T15:10:16.000Z  PASS  src/components/Widget201.test.tsx
+2026-12-18T15:10:17.000Z  PASS  src/components/Widget202.test.tsx
+2026-12-18T15:10:18.000Z  PASS  src/components/Widget203.test.tsx
+2026-12-18T15:10:19.000Z  PASS  src/components/Widget204.test.tsx
+2026-12-18T15:10:20.000Z  PASS  src/components/Widget205.test.tsx
+2026-12-18T15:10:21.000Z  PASS  src/components/Widget206.test.tsx
+2026-12-18T15:10:22.000Z  PASS  src/components/Widget207.test.tsx
+2026-12-18T15:10:23.000Z  PASS  src/components/Widget208.test.tsx
+2026-12-18T15:10:24.000Z  PASS  src/components/Widget209.test.tsx
+2026-12-18T15:10:25.000Z  PASS  src/components/Widget210.test.tsx
+2026-12-18T15:10:26.000Z  PASS  src/components/Widget211.test.tsx
+2026-12-18T15:10:27.000Z  PASS  src/components/Widget212.test.tsx
+2026-12-18T15:10:28.000Z  PASS  src/components/Widget213.test.tsx
+2026-12-18T15:10:29.000Z  PASS  src/components/Widget214.test.tsx
+2026-12-18T15:10:30.000Z  PASS  src/components/Widget215.test.tsx
+2026-12-18T15:10:31.000Z  PASS  src/components/Widget216.test.tsx
+2026-12-18T15:10:32.000Z  PASS  src/components/Widget217.test.tsx
+2026-12-18T15:10:33.000Z  PASS  src/components/Widget218.test.tsx
+2026-12-18T15:10:34.000Z  PASS  src/components/Widget219.test.tsx
+2026-12-18T15:10:35.000Z  PASS  src/components/Widget220.test.tsx
+2026-12-18T15:10:36.000Z  PASS  src/components/Widget221.test.tsx
+2026-12-18T15:10:37.000Z  PASS  src/components/Widget222.test.tsx
+2026-12-18T15:10:38.000Z  PASS  src/components/Widget223.test.tsx
+2026-12-18T15:10:39.000Z  PASS  src/components/Widget224.test.tsx
+2026-12-18T15:10:40.000Z  PASS  src/components/Widget225.test.tsx
+2026-12-18T15:10:41.000Z  PASS  src/components/Widget226.test.tsx
+2026-12-18T15:10:42.000Z  PASS  src/components/Widget227.test.tsx
+2026-12-18T15:10:43.000Z  PASS  src/components/Widget228.test.tsx
+2026-12-18T15:10:44.000Z  PASS  src/components/Widget229.test.tsx
+2026-12-18T15:10:45.000Z  PASS  src/components/Widget230.test.tsx
+2026-12-18T15:10:46.000Z  PASS  src/components/Widget231.test.tsx
+2026-12-18T15:10:47.000Z  PASS  src/components/Widget232.test.tsx
+2026-12-18T15:10:48.000Z  PASS  src/components/Widget233.test.tsx
+2026-12-18T15:10:49.000Z  PASS  src/components/Widget234.test.tsx
+2026-12-18T15:10:50.000Z  PASS  src/components/Widget235.test.tsx
+2026-12-18T15:10:51.000Z  PASS  src/components/Widget236.test.tsx
+2026-12-18T15:10:52.000Z  PASS  src/components/Widget237.test.tsx
+2026-12-18T15:10:53.000Z  PASS  src/components/Widget238.test.tsx
+2026-12-18T15:10:54.000Z  PASS  src/components/Widget239.test.tsx
+2026-12-18T15:10:55.000Z  PASS  src/components/Widget240.test.tsx
+2026-12-18T15:10:56.000Z  PASS  src/components/Widget241.test.tsx
+2026-12-18T15:10:57.000Z  PASS  src/components/Widget242.test.tsx
+2026-12-18T15:10:58.000Z  PASS  src/components/Widget243.test.tsx
+2026-12-18T15:10:59.000Z  PASS  src/components/Widget244.test.tsx
+2026-12-18T15:11:00.000Z  PASS  src/components/Widget245.test.tsx
+2026-12-18T15:11:01.000Z  PASS  src/components/Widget246.test.tsx
+2026-12-18T15:11:02.000Z  PASS  src/components/Widget247.test.tsx
+2026-12-18T15:11:03.000Z  PASS  src/components/Widget248.test.tsx
+2026-12-18T15:11:04.000Z  PASS  src/components/Widget249.test.tsx
+2026-12-18T15:11:05.000Z  PASS  src/components/Widget250.test.tsx
+2026-12-18T15:11:06.000Z  PASS  src/components/Widget251.test.tsx
+2026-12-18T15:11:07.000Z  PASS  src/components/Widget252.test.tsx
+2026-12-18T15:11:08.000Z  PASS  src/components/Widget253.test.tsx
+2026-12-18T15:11:09.000Z  PASS  src/components/Widget254.test.tsx
+2026-12-18T15:11:10.000Z  PASS  src/components/Widget255.test.tsx
+2026-12-18T15:11:11.000Z  PASS  src/components/Widget256.test.tsx
+2026-12-18T15:11:12.000Z  PASS  src/components/Widget257.test.tsx
+2026-12-18T15:11:13.000Z  PASS  src/components/Widget258.test.tsx
+2026-12-18T15:11:14.000Z  PASS  src/components/Widget259.test.tsx
+2026-12-18T15:11:15.000Z  PASS  src/components/Widget260.test.tsx
+2026-12-18T15:11:16.000Z  PASS  src/components/Widget261.test.tsx
+2026-12-18T15:11:17.000Z  PASS  src/components/Widget262.test.tsx
+2026-12-18T15:11:18.000Z  PASS  src/components/Widget263.test.tsx
+2026-12-18T15:11:19.000Z  PASS  src/components/Widget264.test.tsx
+2026-12-18T15:11:20.000Z  PASS  src/components/Widget265.test.tsx
+2026-12-18T15:11:21.000Z  PASS  src/components/Widget266.test.tsx
+2026-12-18T15:11:22.000Z  PASS  src/components/Widget267.test.tsx
+2026-12-18T15:11:23.000Z  PASS  src/components/Widget268.test.tsx
+2026-12-18T15:11:24.000Z  PASS  src/components/Widget269.test.tsx
+2026-12-18T15:11:25.000Z  PASS  src/components/Widget270.test.tsx
+2026-12-18T15:11:26.000Z  PASS  src/components/Widget271.test.tsx
+2026-12-18T15:11:27.000Z  PASS  src/components/Widget272.test.tsx
+2026-12-18T15:11:28.000Z  PASS  src/components/Widget273.test.tsx
+2026-12-18T15:11:29.000Z  PASS  src/components/Widget274.test.tsx
+2026-12-18T15:11:30.000Z  PASS  src/components/Widget275.test.tsx
+2026-12-18T15:11:31.000Z  PASS  src/components/Widget276.test.tsx
+2026-12-18T15:11:32.000Z  PASS  src/components/Widget277.test.tsx
+2026-12-18T15:11:33.000Z  PASS  src/components/Widget278.test.tsx
+2026-12-18T15:11:34.000Z  PASS  src/components/Widget279.test.tsx
+2026-12-18T15:11:35.000Z  PASS  src/components/Widget280.test.tsx
+2026-12-18T15:11:36.000Z  PASS  src/components/Widget281.test.tsx
+2026-12-18T15:11:37.000Z  PASS  src/components/Widget282.test.tsx
+2026-12-18T15:11:38.000Z  PASS  src/components/Widget283.test.tsx
+2026-12-18T15:11:39.000Z  PASS  src/components/Widget284.test.tsx
+2026-12-18T15:11:40.000Z  PASS  src/components/Widget285.test.tsx
+2026-12-18T15:11:41.000Z  PASS  src/components/Widget286.test.tsx
+2026-12-18T15:11:42.000Z  PASS  src/components/Widget287.test.tsx
+2026-12-18T15:11:43.000Z  PASS  src/components/Widget288.test.tsx
+2026-12-18T15:11:44.000Z  PASS  src/components/Widget289.test.tsx
+2026-12-18T15:11:45.000Z  PASS  src/components/Widget290.test.tsx
+2026-12-18T15:11:46.000Z  PASS  src/components/Widget291.test.tsx
+2026-12-18T15:11:47.000Z  PASS  src/components/Widget292.test.tsx
+2026-12-18T15:11:48.000Z  PASS  src/components/Widget293.test.tsx
+2026-12-18T15:11:49.000Z  PASS  src/components/Widget294.test.tsx
+2026-12-18T15:11:50.000Z  PASS  src/components/Widget295.test.tsx
+2026-12-18T15:11:51.000Z  PASS  src/components/Widget296.test.tsx
+2026-12-18T15:11:52.000Z  PASS  src/components/Widget297.test.tsx
+2026-12-18T15:11:53.000Z  PASS  src/components/Widget298.test.tsx
+2026-12-18T15:11:54.000Z  PASS  src/components/Widget299.test.tsx
+2026-12-18T15:11:55.000Z  FAIL  src/board/DragList.test.tsx
+2026-12-18T15:11:56.000Z   ● Test suite failed to run
+2026-12-18T15:11:57.000Z     Cannot find module 'react-beautiful-dnd' from 'src/board/DragList.tsx'
+2026-12-18T15:11:58.000Z Test Suites: 1 failed, 300 passed, 301 total
+2026-12-18T15:11:59.000Z ##[error]Process completed with exit code 1.

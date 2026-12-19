@@ -4,6 +4,8 @@
 agent 的部分在 agent.py 和 tools.py，由你来写。
 """
 
+from dataclasses import dataclass
+
 import anthropic
 
 from triage.schema import TriageResult
@@ -28,8 +30,21 @@ If you are unsure, lower `confidence` instead of guessing."""
 LARGE_LOG_CHARS = 200_000
 
 
+@dataclass
+class ClassifyRun:
+    """单次调用的结果和 token 用量，eval 用它和 agent 对比成本。"""
+
+    result: TriageResult
+    input_tokens: int
+    output_tokens: int
+
+
 def classify_log(log_text: str, client: anthropic.Anthropic | None = None) -> TriageResult:
     """把一整段 CI 日志交给模型，返回校验过的 TriageResult。"""
+    return classify_log_run(log_text, client).result
+
+
+def classify_log_run(log_text: str, client: anthropic.Anthropic | None = None) -> ClassifyRun:
     client = client or anthropic.Anthropic()  # 从环境变量 ANTHROPIC_API_KEY 读 key
 
     if len(log_text) > LARGE_LOG_CHARS:
@@ -56,4 +71,4 @@ def classify_log(log_text: str, client: anthropic.Anthropic | None = None) -> Tr
         raise RuntimeError(f"模型拒绝了这次请求: {response.stop_details}")
     if response.parsed_output is None:
         raise RuntimeError(f"没有拿到结构化结果，stop_reason={response.stop_reason}")
-    return response.parsed_output
+    return ClassifyRun(response.parsed_output, response.usage.input_tokens, response.usage.output_tokens)
