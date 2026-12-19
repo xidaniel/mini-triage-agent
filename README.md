@@ -10,6 +10,7 @@
 | 2a | 日志工具（`triage/tools.py`）：看结尾、正则搜索、按行号查看 | 已完成 | ✅ |
 | 2b | agent 循环（`triage/agent.py`）：用工具查日志，调用 `submit_triage` 提交结论 | 已完成 | ✅ |
 | 3 | 评估（`evals/run_eval.py`）：对比单次调用和 agent 的准确率、token 成本和耗时 | 已完成 | ✅ |
+| 3b | 难样本扩到 20 条（`samples/generate_hard_samples.py`） | 已完成 | ✅ |
 | 之后 | 检索相似历史失败（RAG）、威胁模型、自动开 PR 等 | Cherry | 待定 |
 
 ## 目录结构
@@ -25,7 +26,8 @@ triage/
 evals/
   dataset.jsonl       带标准答案的样本
   run_eval.py         第 3 周：对比两种方式的准确率和成本
-samples/logs/         6 条示例 CI 失败日志，覆盖每个类别，其中一条是 700 多行的长日志
+samples/logs/         20 条示例 CI 失败日志，其中 14 条难样本（超长日志、误导性结尾等）
+  generate_hard_samples.py  生成难样本的脚本，每条的难点写在 note 里
 tests/                不调用 API 的小测试
 ```
 
@@ -61,7 +63,7 @@ tests/                不调用 API 的小测试
    python -m triage --agent samples/logs/pytest_assertion.log
    ```
    会打印每一步调用了哪个工具，最后输出轮数、token 用量和分类结果。
-7. **跑 eval**（6 条样本 × 两种方式，大约 20 次 API 调用，几毛钱）：
+7. **跑 eval**（20 条样本 × 两种方式，大约 60 到 80 次 API 调用，一次 1 到 2 美元左右）：
    ```bash
    python -m evals.run_eval
    ```

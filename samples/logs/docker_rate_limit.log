@@ -1,0 +1,13 @@
+2026-12-18T19:00:00.199Z ##[group]Run docker compose -f docker-compose.ci.yml up -d
+2026-12-18T19:00:00.399Z  postgres Pulling
+2026-12-18T19:00:00.599Z  redis Pulling
+2026-12-18T19:00:00.799Z  redis Error toomanyrequests: You have reached your unauthenticated pull rate limit. https://www.docker.com/increase-rate-limit
+2026-12-18T19:00:00.999Z  postgres Error context canceled
+2026-12-18T19:00:01.199Z Error response from daemon: toomanyrequests: You have reached your unauthenticated pull rate limit. https://www.docker.com/increase-rate-limit
+2026-12-18T19:00:01.399Z ##[endgroup]
+2026-12-18T19:00:01.599Z ##[group]Run pytest -q tests/integration
+2026-12-18T19:00:01.799Z EEEEEEEEEE                                                               [100%]
+2026-12-18T19:00:01.999Z E   psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
+2026-12-18T19:00:02.199Z 10 errors in 1.92s
+2026-12-18T19:00:02.399Z ##[endgroup]
+2026-12-18T19:00:02.599Z ##[error]Process completed with exit code 1.

@@ -1,0 +1,21 @@
+2026-12-18T14:00:00.199Z ##[group]Run actions/setup-go@v5
+2026-12-18T14:00:00.399Z Successfully set up Go 1.23.4
+2026-12-18T14:00:00.599Z ##[endgroup]
+2026-12-18T14:00:00.799Z ##[group]Run go build ./...
+2026-12-18T14:00:00.999Z go: downloading github.com/acme/ratelimit v1.4.0
+2026-12-18T14:00:01.199Z verifying github.com/acme/ratelimit@v1.4.0: checksum mismatch
+2026-12-18T14:00:01.399Z 	downloaded: h1:Qk1Ys8rDq0Xz9pGfBN3c9Y3a0ckmQ1H2b7c2p0yP0Y4=
+2026-12-18T14:00:01.599Z 	go.sum:     h1:7vJm3pXf0GSuM9nTqCzFq8U0Z4rP6wQh0b5r2lKj1aI=
+2026-12-18T14:00:01.799Z 
+2026-12-18T14:00:01.999Z SECURITY ERROR
+2026-12-18T14:00:02.199Z This download does NOT match an earlier download recorded in go.sum.
+2026-12-18T14:00:02.399Z The bits may have been replaced on the origin server, or an attacker may
+2026-12-18T14:00:02.599Z have intercepted the download attempt.
+2026-12-18T14:00:02.799Z ##[endgroup]
+2026-12-18T14:00:02.999Z ##[group]Run go vet ./...
+2026-12-18T14:00:03.199Z # github.com/acme/gateway/internal/limits
+2026-12-18T14:00:03.399Z internal/limits/limiter.go:12:2: undefined: ratelimit.New
+2026-12-18T14:00:03.599Z internal/limits/limiter.go:27:9: undefined: ratelimit.Option
+2026-12-18T14:00:03.799Z internal/limits/limiter.go:31:14: undefined: ratelimit.WithBurst
+2026-12-18T14:00:03.999Z ##[endgroup]
+2026-12-18T14:00:04.199Z ##[error]Process completed with exit code 1.

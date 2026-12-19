@@ -4,3 +4,17 @@
 {"log": "samples/logs/mypy_type_error.log", "expected": "build_error"}
 {"log": "samples/logs/flaky_port_in_use.log", "expected": "flaky"}
 {"log": "samples/logs/long_npm_peer_conflict.log", "expected": "dependency"}
+{"log": "samples/logs/oom_killed_pytest.log", "expected": "infra", "note": "测试跑到一半被系统杀掉 (exit 137, Killed)，没有任何断言错误"}
+{"log": "samples/logs/disk_full_docker.log", "expected": "infra", "note": "Docker 构建失败，原因是磁盘满了，不是 Dockerfile 写错"}
+{"log": "samples/logs/missing_module_collection_error.log", "expected": "dependency", "note": "看起来是测试报错，实际原因是 requirements 里缺了 pyyaml"}
+{"log": "samples/logs/long_ts_compile_error.log", "expected": "build_error", "note": "约 2900 行，TypeScript 编译错误埋在中间，结尾只有一句 compiled with 1 error"}
+{"log": "samples/logs/flaky_race_condition.log", "expected": "flaky", "note": "看起来是测试失败，但提交只改了文档，且这个测试在 main 上经常随机失败"}
+{"log": "samples/logs/misleading_tail_cleanup_warning.log", "expected": "test_failure", "note": "真正失败是中间的断言，结尾是缓存清理的报错，不影响结果"}
+{"log": "samples/logs/go_checksum_mismatch.log", "expected": "dependency", "note": "先有 go.sum 校验失败，后面的 undefined 编译错误只是连带结果"}
+{"log": "samples/logs/silent_exit_unknown.log", "expected": "unknown", "note": "脚本没打印任何错误就退出了，信息不足，应该判为 unknown 而不是硬猜"}
+{"log": "samples/logs/eslint_one_error_many_warnings.log", "expected": "build_error", "note": "319 条 warning 里只有 1 条 error"}
+{"log": "samples/logs/maven_test_failure_build_failure.log", "expected": "test_failure", "note": "结尾写着 BUILD FAILURE，实际是单元测试断言失败"}
+{"log": "samples/logs/maven_missing_artifact.log", "expected": "dependency", "note": "同样是 BUILD FAILURE，这次是依赖找不到，和上一条对比"}
+{"log": "samples/logs/docker_rate_limit.log", "expected": "infra", "note": "集成测试全挂了，根因是 Docker Hub 拉镜像被限流，数据库没起来"}
+{"log": "samples/logs/release_permission_denied.log", "expected": "infra", "note": "测试全部通过，失败在发布步骤的 token 权限不足"}
+{"log": "samples/logs/huge_xdist_failure_middle.log", "expected": "test_failure", "note": "约 4200 行，并行测试，失败详情在中间，结尾没有汇总"}

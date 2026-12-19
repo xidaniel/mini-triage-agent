@@ -7,7 +7,9 @@
 每条样本会调用 API，产生费用。结果会存到 evals/results/<时间>.json，方便对比不同版本。
 
 evals/dataset.jsonl 每行一条带标准答案的样本:
-    {"log": "samples/logs/xxx.log", "expected": "test_failure"}
+    {"log": "samples/logs/xxx.log", "expected": "test_failure", "note": "这条难在哪里（可选）"}
+
+难样本由 samples/generate_hard_samples.py 生成。
 """
 
 import argparse
@@ -42,6 +44,7 @@ class SampleResult:
     seconds: float
     steps: int | None = None       # 只有 agent 有
     error: str | None = None       # 调用失败时的错误信息
+    note: str | None = None        # 这条样本难在哪里（来自 dataset.jsonl）
 
     @property
     def correct(self) -> bool:
@@ -78,11 +81,12 @@ def evaluate(runner: Runner, samples: list[dict]) -> list[SampleResult]:
             result, in_tok, out_tok, steps = runner(log_text)
             results.append(SampleResult(
                 sample["log"], sample["expected"], result.category.value, result.confidence,
-                in_tok, out_tok, time.monotonic() - start, steps,
+                in_tok, out_tok, time.monotonic() - start, steps, note=sample.get("note"),
             ))
         except Exception as e:  # 一条失败不影响其他样本，记为错误
             results.append(SampleResult(
                 sample["log"], sample["expected"], None, None, 0, 0, time.monotonic() - start, error=repr(e),
+                note=sample.get("note"),
             ))
         r = results[-1]
         mark = "✓" if r.correct else "✗"
@@ -133,6 +137,8 @@ def main(argv: list[str] | None = None) -> int:
         for r in wrong:
             why = r["error"] or f"predicted {r['predicted']}"
             print(f"[{mode}] 分错: {r['log']} (expected {r['expected']}, {why})")
+            if r["note"]:
+                print(f"         难点: {r['note']}")
 
     RESULTS_DIR.mkdir(exist_ok=True)
     out = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}.json"

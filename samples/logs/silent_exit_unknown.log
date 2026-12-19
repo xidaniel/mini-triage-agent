@@ -1,0 +1,6 @@
+2026-12-18T15:00:00.199Z ##[group]Run actions/checkout@v4
+2026-12-18T15:00:00.399Z ##[endgroup]
+2026-12-18T15:00:00.599Z ##[group]Run ./ci/run-checks.sh
+2026-12-18T15:00:00.799Z Running checks...
+2026-12-18T15:00:00.999Z ##[endgroup]
+2026-12-18T15:00:01.199Z ##[error]Process completed with exit code 1.
