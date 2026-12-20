@@ -12,6 +12,7 @@
 | 3 | 评估（`evals/run_eval.py`）：对比单次调用和 agent 的准确率、token 成本和耗时 | 已完成 | ✅ |
 | 3b | 难样本扩到 20 条（`samples/generate_hard_samples.py`） | 已完成 | ✅ |
 | 3c | 模型和 effort 对比（`--models` / `--efforts` / `--sweep`），按模型分别计价 | 已完成 | ✅ |
+| 3d | 最大步数、整体超时、结构化输出重试（`triage/retry.py`） | 已完成 | ✅ |
 | 之后 | 检索相似历史失败（RAG）、威胁模型、自动开 PR 等 | Cherry | 待定 |
 
 ## 目录结构
@@ -103,6 +104,10 @@ tests/                不调用 API 的小测试
 **建议**：默认用 agent + Haiku + low effort，Opus 留给 Haiku 置信度低的情况（可以作为下一步：按 `confidence` 自动升级模型）。不过样本只有 20 条，而且是构造的，换默认配置之前最好先在真实日志上验证一遍。
 
 ## 设计说明（面试时可以讲）
+
+- **两层重试**：传输层（限流、5xx、网络错误）在截止时间内指数退避重试；输出层（被 max_tokens 截断、本地校验失败）重新调用模型，截断时 max_tokens 翻倍。模型拒绝不重试。
+- **整体超时而不是每次请求的超时**：SDK 默认超时是每次尝试的，加上重试可能等好几倍时间。`retry.py` 给每次尝试只分配剩余时间，并关掉 SDK 自己的重试，所以 `--timeout 30` 就是最多 30 秒。
+- **schema 约束分两处**：strict 模式不支持 `0 <= confidence <= 1` 这类数值约束，发给 API 前去掉，结果回来后由 Pydantic 在本地校验，不合格就重试或让 agent 重新提交。
 
 - **结构化输出**：`classify.py` 用 Pydantic 定义 `TriageResult`，模型的输出一定符合这个格式，不用自己解析 JSON。
 - **为什么第 1 周不是 agent**：单次调用简单、便宜、好评估，是 baseline。之后的 agent 要证明自己比 baseline 好（准确率更高，或能处理长日志），这正是第 3 周 eval 要回答的问题。

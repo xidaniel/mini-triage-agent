@@ -18,7 +18,27 @@ class Category(str, Enum):
 
 class TriageResult(BaseModel):
     category: Category
-    confidence: float = Field(description="0 到 1 之间，模型对分类的把握")
+    confidence: float = Field(ge=0, le=1, description="0 到 1 之间，模型对分类的把握")
     summary: str = Field(description="一句话说明失败原因")
     evidence: list[str] = Field(description="日志里支持这个判断的关键行，原样引用")
     suggested_next_step: str = Field(description="建议工程师下一步做什么")
+
+
+# strict 模式（结构化输出和 strict 工具）的 schema 不支持数值和长度约束，比如 confidence 的 0 到 1。
+# 发给 API 前去掉这些约束，结果回来后由 TriageResult.model_validate 在本地校验，不合格就重试。
+_UNSUPPORTED_KEYS = {"minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf", "minLength", "maxLength"}
+
+
+def _strip_unsupported(node):
+    if isinstance(node, dict):
+        return {k: _strip_unsupported(v) for k, v in node.items() if k not in _UNSUPPORTED_KEYS}
+    if isinstance(node, list):
+        return [_strip_unsupported(v) for v in node]
+    return node
+
+
+def strict_json_schema() -> dict:
+    """TriageResult 的 JSON schema，去掉 strict 模式不支持的约束。"""
+    schema = _strip_unsupported(TriageResult.model_json_schema())
+    schema["additionalProperties"] = False
+    return schema
