@@ -155,3 +155,28 @@ def test_submit_tool_schema_has_no_numeric_constraints():
     run_agent(LOG, client=client)
     submit = next(t for t in requests[0]["tools"] if t["name"] == "submit_triage")
     assert "maximum" not in str(submit) and submit["strict"] is True
+
+
+def test_clear_tool_results_sends_context_management_and_counts_clears():
+    cleared = {**SUBMIT, "context_management": {"applied_edits": [
+        {"type": "clear_tool_uses_20250919", "cleared_tool_uses": 2, "cleared_input_tokens": 9000}]}}
+    client, requests = _fake_client([LOOP, cleared])
+    run = run_agent(LOG, client=client, context_strategy="clear_tool_results")
+    body = requests[0]
+    edit = body["context_management"]["edits"][0]
+    assert edit["type"] == "clear_tool_uses_20250919" and edit["exclude_tools"] == ["submit_triage"]
+    assert (run.cleared_tool_uses, run.cleared_input_tokens) == (2, 9000)
+    # 本地的 messages 没有被改：第二次请求里仍然带着第一次工具调用的完整结果
+    assert "Last 1 of 4 lines" in requests[1]["messages"][2]["content"][0]["content"]
+
+
+def test_default_strategy_sends_no_context_management():
+    client, requests = _fake_client([SUBMIT])
+    run = run_agent(LOG, client=client)
+    assert "context_management" not in requests[0] and run.cleared_input_tokens == 0
+
+
+def test_unknown_context_strategy():
+    client, _ = _fake_client([SUBMIT])
+    with pytest.raises(ValueError):
+        run_agent(LOG, client=client, context_strategy="magic")
