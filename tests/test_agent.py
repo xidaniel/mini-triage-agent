@@ -1,46 +1,19 @@
 """agent 循环的离线测试：用假的 HTTP 响应模拟模型，不调用真实 API。"""
 
-import json
-
-import anthropic
 import httpx2
 import pytest
+from helpers import GOOD_TRIAGE, LOG, error, fake_client, message, tool_use
 
-from triage.agent import MAX_STEPS, AgentError, run_agent
+from triage import retry
+from triage.agent import MAX_INVALID_SUBMITS, MAX_STEPS, AgentError, AgentStepLimit, AgentTimeout, run_agent
 
-LOG = "setup ok\ninstalling\nE   AssertionError: assert -40.0 == 0.0\n1 failed, 15 passed"
-
-GOOD_TRIAGE = {
-    "category": "test_failure",
-    "confidence": 0.9,
-    "summary": "A pricing test fails.",
-    "evidence": ["E   AssertionError: assert -40.0 == 0.0"],
-    "suggested_next_step": "Fix apply_discount.",
-}
+_message, _tool_use, _fake_client = message, tool_use, fake_client
 
 
-def _message(content: list[dict], stop_reason: str) -> dict:
-    return {
-        "id": "msg_test", "type": "message", "role": "assistant", "model": "claude-opus-5-5",
-        "content": content, "stop_reason": stop_reason, "stop_sequence": None,
-        "usage": {"input_tokens": 10, "output_tokens": 5},
-    }
-
-
-def _tool_use(id_: str, name: str, input_: dict) -> dict:
-    return {"type": "tool_use", "id": id_, "name": name, "input": input_}
-
-
-def _fake_client(responses: list[dict]):
-    """按顺序返回预设的响应，并记录每次请求的内容。"""
-    requests: list[dict] = []
-
-    def handler(request):
-        requests.append(json.loads(request.content))
-        return httpx2.Response(200, json=responses[len(requests) - 1])
-
-    client = anthropic.Anthropic(api_key="test", http_client=httpx2.Client(transport=httpx2.MockTransport(handler)))
-    return client, requests
+@pytest.fixture(autouse=True)
+def no_sleep(monkeypatch):
+    """重试的退避等待在测试里不真的睡。"""
+    monkeypatch.setattr(retry.time, "sleep", lambda s: None)
 
 
 def test_agent_uses_tool_then_submits():
@@ -95,7 +68,7 @@ def test_text_only_reply_gets_a_nudge():
 def test_stops_after_max_steps():
     looping = _message([_tool_use("t", "get_log_tail", {"n_lines": 1})], "tool_use")
     client, requests = _fake_client([looping] * MAX_STEPS)
-    with pytest.raises(AgentError):
+    with pytest.raises(AgentStepLimit):
         run_agent(LOG, client=client)
     assert len(requests) == MAX_STEPS
 
@@ -120,3 +93,65 @@ def test_default_model_uses_fallback():
     client, requests = _fake_client([_message([_tool_use("t1", "submit_triage", GOOD_TRIAGE)], "tool_use")])
     run_agent(LOG, client=client)
     assert requests[0]["model"] == "claude-opus-5-5" and requests[0]["fallbacks"] == "default"
+
+
+SUBMIT = _message([_tool_use("s", "submit_triage", GOOD_TRIAGE)], "tool_use")
+LOOP = _message([_tool_use("t", "get_log_tail", {"n_lines": 1})], "tool_use")
+
+
+def test_max_steps_is_configurable():
+    client, requests = _fake_client([LOOP] * 3)
+    with pytest.raises(AgentStepLimit):
+        run_agent(LOG, client=client, max_steps=3)
+    assert len(requests) == 3
+
+
+def test_timeout_before_any_request():
+    client, requests = _fake_client([SUBMIT])
+    with pytest.raises(AgentTimeout):
+        run_agent(LOG, client=client, timeout_s=0)
+    assert requests == []
+
+
+def test_request_timeout_becomes_agent_timeout():
+    client, requests = _fake_client([httpx2.ReadTimeout("slow")])
+    with pytest.raises(AgentTimeout):
+        run_agent(LOG, client=client)
+    assert len(requests) == 1  # 超时不重试：截止时间已经到了
+
+
+def test_overloaded_and_rate_limited_are_retried():
+    client, requests = _fake_client([error(529), error(429), SUBMIT])
+    run = run_agent(LOG, client=client)
+    assert run.steps == 1 and len(requests) == 3
+
+
+def test_bad_request_is_not_retried():
+    client, requests = _fake_client([error(400)])
+    with pytest.raises(Exception) as exc:
+        run_agent(LOG, client=client)
+    assert type(exc.value).__name__ == "BadRequestError" and len(requests) == 1
+
+
+def test_out_of_range_confidence_is_sent_back():
+    bad = {**GOOD_TRIAGE, "confidence": 1.5}
+    client, requests = _fake_client([_message([_tool_use("b", "submit_triage", bad)], "tool_use"), SUBMIT])
+    run = run_agent(LOG, client=client)
+    result = requests[1]["messages"][-1]["content"][0]
+    assert result["is_error"] is True and "less than or equal to 1" in result["content"]
+    assert run.result.confidence == 0.9
+
+
+def test_too_many_invalid_submits_gives_up():
+    bad = _message([_tool_use("b", "submit_triage", {**GOOD_TRIAGE, "confidence": 7})], "tool_use")
+    client, requests = _fake_client([bad] * (MAX_INVALID_SUBMITS + 1))
+    with pytest.raises(AgentError, match="格式不合格"):
+        run_agent(LOG, client=client)
+    assert len(requests) == MAX_INVALID_SUBMITS + 1
+
+
+def test_submit_tool_schema_has_no_numeric_constraints():
+    client, requests = _fake_client([SUBMIT])
+    run_agent(LOG, client=client)
+    submit = next(t for t in requests[0]["tools"] if t["name"] == "submit_triage")
+    assert "maximum" not in str(submit) and submit["strict"] is True

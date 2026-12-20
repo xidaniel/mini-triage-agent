@@ -12,22 +12,28 @@
 几个设计决定（面试时可以讲）：
   - 用一个"提交结论"的工具结束循环，而不是让模型最后输出一段 JSON 文本：
     结论和其他工具走同一条路，strict schema 保证格式，失败时能用 is_error 让模型改正。
-  - 有 MAX_STEPS 上限，防止模型一直查下去，超了直接报错，不返回半成品。
+  - 有 MAX_STEPS 上限和总超时 timeout_s，防止模型一直查下去，超了直接报错，不返回半成品。
+    超时是整体截止时间：每次 API 请求只给剩余的时间（见 retry.py）。
+  - 限流、5xx 和网络错误会在截止时间内退避重试；提交格式不合格会让模型改正，最多 MAX_INVALID_SUBMITS 次。
   - 工具出错不抛异常，而是作为 is_error 的 tool_result 交给模型，让它自己换个查法。
   - 每轮把模型的完整回复原样追加到 messages（包括 thinking 块），只追加不修改。
 """
 
+import time
 from dataclasses import dataclass, field
 
 import anthropic
 from pydantic import ValidationError
 
 from triage.models import DEFAULT_MODEL, fallback_kwargs, request_cost, resolve
-from triage.schema import TriageResult
+from triage.retry import DeadlineExceeded, call_with_deadline
+from triage.schema import TriageResult, strict_json_schema
 from triage.tools import TOOLS, run_tool
 
 DEFAULT_EFFORT = "medium"
-MAX_STEPS = 10
+MAX_STEPS = 10            # 最多几轮"模型回复 -> 执行工具"
+DEFAULT_TIMEOUT_S = 120   # 整个 agent 运行的总时间上限
+MAX_INVALID_SUBMITS = 2   # submit_triage 格式不合格时，最多让模型改几次
 
 SYSTEM_PROMPT = """You are a CI failure triage agent.
 You investigate the log of a failed CI job with the log tools, then decide why it failed.
@@ -51,13 +57,12 @@ Quote exact log lines in `evidence`. If you are unsure, lower `confidence` inste
 
 def _submit_tool() -> dict:
     """把 TriageResult 变成一个工具定义，模型调用它就等于提交最终结论。"""
-    schema = TriageResult.model_json_schema()
-    schema["additionalProperties"] = False  # strict 模式要求
+    schema = strict_json_schema()
     return {
         "name": "submit_triage",
         "description": "Submit your final triage conclusion. Call this once, after you have enough evidence.",
         "strict": True,
-        "input_schema": schema,
+        "input_schema": schema,  # 去掉了 0<=confidence<=1 这类约束，提交后在本地校验
     }
 
 
@@ -66,6 +71,14 @@ ALL_TOOLS = TOOLS + [_submit_tool()]
 
 class AgentError(RuntimeError):
     pass
+
+
+class AgentStepLimit(AgentError):
+    """到了最大轮数还没提交结论。"""
+
+
+class AgentTimeout(AgentError):
+    """超过了总时间上限。"""
 
 
 @dataclass
@@ -86,8 +99,11 @@ def run_agent(
     verbose: bool = False,
     model: str = DEFAULT_MODEL,
     effort: str = DEFAULT_EFFORT,
+    max_steps: int = MAX_STEPS,
+    timeout_s: float = DEFAULT_TIMEOUT_S,
 ) -> AgentRun:
     client = client or anthropic.Anthropic()
+    deadline = time.monotonic() + timeout_s
     n_lines = len(log_text.splitlines())
     messages: list[dict] = [
         {
@@ -98,17 +114,25 @@ def run_agent(
     tool_calls: list[tuple[str, dict]] = []
     input_tokens = output_tokens = 0
     cost = 0.0
+    invalid_submits = 0
 
-    for step in range(1, MAX_STEPS + 1):
-        response = client.beta.messages.create(
-            model=resolve(model).id,
-            max_tokens=16000,
-            system=SYSTEM_PROMPT,
-            tools=ALL_TOOLS,
-            messages=messages,
-            output_config={"effort": effort},
-            **fallback_kwargs(model),  # 被安全策略拒绝时，服务端自动换模型重试
-        )
+    for step in range(1, max_steps + 1):
+        try:
+            response = call_with_deadline(
+                client,
+                lambda c: c.beta.messages.create(
+                    model=resolve(model).id,
+                    max_tokens=16000,
+                    system=SYSTEM_PROMPT,
+                    tools=ALL_TOOLS,
+                    messages=messages,
+                    output_config={"effort": effort},
+                    **fallback_kwargs(model),  # 被安全策略拒绝时，服务端自动换模型重试
+                ),
+                deadline,
+            )
+        except DeadlineExceeded as e:
+            raise AgentTimeout(f"{timeout_s:g} 秒内没有完成（第 {step} 轮）") from e
         input_tokens += response.usage.input_tokens
         output_tokens += response.usage.output_tokens
         # 每次请求单独计价：Haiku 的长 prompt 价格按单次请求的输入长度判断
@@ -138,7 +162,11 @@ def run_agent(
                 try:
                     result = TriageResult.model_validate(block.input)
                 except ValidationError as e:
-                    tool_results.append(_tool_result(block.id, f"Invalid triage: {e}", is_error=True))
+                    invalid_submits += 1
+                    if invalid_submits > MAX_INVALID_SUBMITS:
+                        raise AgentError(f"submit_triage 连续 {invalid_submits} 次格式不合格: {e}") from e
+                    # 把校验错误发回给模型，让它改正后重新提交
+                    tool_results.append(_tool_result(block.id, f"Invalid triage, fix and resubmit: {e}", is_error=True))
                     continue
                 return AgentRun(result, step, tool_calls, input_tokens, output_tokens, cost)
 
@@ -148,7 +176,7 @@ def run_agent(
         # 同一轮的所有工具结果放在同一条 user 消息里
         messages.append({"role": "user", "content": tool_results})
 
-    raise AgentError(f"{MAX_STEPS} 轮之后还没有提交结论。")
+    raise AgentStepLimit(f"{max_steps} 轮之后还没有提交结论。")
 
 
 def _tool_result(tool_use_id: str, content: str, is_error: bool) -> dict:
