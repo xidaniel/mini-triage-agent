@@ -4,6 +4,7 @@
     python -m evals.run_eval --mode agent --models opus,sonnet,haiku
     python -m evals.run_eval --mode agent --efforts low,medium
     python -m evals.run_eval --sweep                          # 预设的一组对比，约 3 到 5 美元
+    python -m evals.run_eval --mode agent --models haiku --efforts low --context none,clear_tool_results
     python -m evals.run_eval --limit 2                        # 只跑前 2 条，调试用
 
 每条样本会调用 API，产生费用。结果会存到 evals/results/<时间>.json，方便对比不同版本。
@@ -22,6 +23,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
 
+from triage.context import STRATEGIES
 from triage.models import EFFORTS, MODELS
 
 ROOT = Path(__file__).parent.parent
@@ -53,6 +55,7 @@ class SampleResult:
     cost_usd: float
     seconds: float
     steps: int | None = None       # 只有 agent 有
+    cleared_input_tokens: int = 0  # 上下文策略清掉的输入 token（只有 agent 有）
     error: str | None = None       # 调用失败时的错误信息
     note: str | None = None        # 这条样本难在哪里（来自 dataset.jsonl）
 
@@ -66,30 +69,28 @@ class Config:
     mode: str
     model: str
     effort: str
+    context: str = "none"   # 上下文策略，只对 agent 有效
 
     @property
     def name(self) -> str:
-        return f"{self.mode}/{self.model}/{self.effort}"
+        base = f"{self.mode}/{self.model}/{self.effort}"
+        return base if self.context == "none" else f"{base}/{self.context}"
 
 
-# runner 接收日志文本，返回 (TriageResult, input_tokens, output_tokens, cost_usd, steps)
-Runner = Callable[[str], tuple]
+# runner 接收日志文本，返回 ClassifyRun 或 AgentRun
+Runner = Callable[[str], object]
 
 
 def make_runner(config: Config) -> Runner:
     if config.mode == "classify":
         from triage.classify import classify_log_run
 
-        def run(log_text: str) -> tuple:
-            r = classify_log_run(log_text, model=config.model, effort=config.effort)
-            return r.result, r.input_tokens, r.output_tokens, r.cost_usd, None
-    else:
-        from triage.agent import run_agent
+        return lambda log_text: classify_log_run(log_text, model=config.model, effort=config.effort)
 
-        def run(log_text: str) -> tuple:
-            r = run_agent(log_text, model=config.model, effort=config.effort)
-            return r.result, r.input_tokens, r.output_tokens, r.cost_usd, r.steps
-    return run
+    from triage.agent import run_agent
+
+    return lambda log_text: run_agent(log_text, model=config.model, effort=config.effort,
+                                      context_strategy=config.context)
 
 
 def evaluate(runner: Runner, samples: list[dict]) -> list[SampleResult]:
@@ -98,9 +99,11 @@ def evaluate(runner: Runner, samples: list[dict]) -> list[SampleResult]:
         log_text = (ROOT / sample["log"]).read_text(encoding="utf-8", errors="replace")
         start = time.monotonic()
         try:
-            result, in_tok, out_tok, cost, steps = runner(log_text)
-            r = SampleResult(sample["log"], sample["expected"], result.category.value, result.confidence,
-                             in_tok, out_tok, cost, time.monotonic() - start, steps, note=sample.get("note"))
+            run = runner(log_text)
+            r = SampleResult(sample["log"], sample["expected"], run.result.category.value, run.result.confidence,
+                             run.input_tokens, run.output_tokens, run.cost_usd, time.monotonic() - start,
+                             getattr(run, "steps", None), getattr(run, "cleared_input_tokens", 0),
+                             note=sample.get("note"))
         except Exception as e:  # 一条失败不影响其他样本，记为错误
             r = SampleResult(sample["log"], sample["expected"], None, None, 0, 0, 0.0,
                              time.monotonic() - start, error=repr(e), note=sample.get("note"))
@@ -120,6 +123,7 @@ def summarize(results: list[SampleResult]) -> dict:
         "input_tokens": sum(r.input_tokens for r in results),
         "output_tokens": sum(r.output_tokens for r in results),
         "cost_usd": round(sum(r.cost_usd for r in results), 4),
+        "cleared_input_tokens": sum(r.cleared_input_tokens for r in results),
         "avg_seconds": round(sum(r.seconds for r in results) / n, 2) if n else 0.0,
     }
 
@@ -136,16 +140,31 @@ def build_configs(args) -> list[Config]:
     for e in efforts or []:
         if e not in EFFORTS:
             raise SystemExit(f"Unknown effort {e!r}. Choose from {', '.join(EFFORTS)}.")
-    return [Config(mode, model, effort)
-            for mode in modes for model in models for effort in (efforts or [DEFAULT_EFFORT[mode]])]
+    contexts = args.context.split(",")
+    for c in contexts:
+        if c not in STRATEGIES:
+            raise SystemExit(f"Unknown context strategy {c!r}. Choose from {', '.join(STRATEGIES)}.")
+    configs = []
+    for mode in modes:
+        for model in models:
+            for effort in efforts or [DEFAULT_EFFORT[mode]]:
+                # 上下文策略只对 agent 有意义；classify 只跑一次 none
+                for context in (contexts if mode == "agent" else ["none"]):
+                    config = Config(mode, model, effort, context)
+                    if config not in configs:
+                        configs.append(config)
+    return configs
 
 
 def print_table(report: dict) -> None:
-    print(f"\n{'config':<24}{'accuracy':>11}{'errors':>8}{'in tok':>11}{'out tok':>10}{'cost $':>9}{'avg s':>8}")
+    width = max(24, *(len(n) + 2 for n in report))
+    print(f"\n{'config':<{width}}{'accuracy':>11}{'errors':>8}{'in tok':>11}{'out tok':>10}"
+          f"{'cleared':>10}{'cost $':>9}{'avg s':>8}")
     for name, data in report.items():
         s = data["summary"]
-        print(f"{name:<24}{s['correct']:>4}/{s['samples']:<2} {s['accuracy']:>4.0%}{s['errors']:>7}"
-              f"{s['input_tokens']:>11,}{s['output_tokens']:>10,}{s['cost_usd']:>9.4f}{s['avg_seconds']:>8}")
+        print(f"{name:<{width}}{s['correct']:>4}/{s['samples']:<2} {s['accuracy']:>4.0%}{s['errors']:>7}"
+              f"{s['input_tokens']:>11,}{s['output_tokens']:>10,}{s['cleared_input_tokens']:>10,}"
+              f"{s['cost_usd']:>9.4f}{s['avg_seconds']:>8}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -153,6 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mode", choices=["classify", "agent", "both"], default="both")
     parser.add_argument("--models", default="opus", help=f"逗号分隔: {','.join(MODELS)}")
     parser.add_argument("--efforts", help=f"逗号分隔: {','.join(EFFORTS)}。默认 classify=low, agent=medium")
+    parser.add_argument("--context", default="none", help=f"agent 的上下文策略，逗号分隔: {','.join(STRATEGIES)}")
     parser.add_argument("--sweep", action="store_true", help="跑预设的模型 × effort 对比")
     parser.add_argument("--limit", type=int, help="只跑前 N 条样本")
     args = parser.parse_args(argv)

@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 import anthropic
 from pydantic import ValidationError
 
+from triage.context import cleared_stats, merge_kwargs, request_kwargs
 from triage.models import DEFAULT_MODEL, fallback_kwargs, request_cost, resolve
 from triage.retry import DeadlineExceeded, call_with_deadline
 from triage.schema import TriageResult, strict_json_schema
@@ -91,6 +92,9 @@ class AgentRun:
     input_tokens: int = 0
     output_tokens: int = 0
     cost_usd: float = 0.0
+    context_strategy: str = "none"
+    cleared_tool_uses: int = 0       # clear_tool_results 策略清掉的工具调用次数（各轮累加）
+    cleared_input_tokens: int = 0    # 以及因此少发的输入 token
 
 
 def run_agent(
@@ -101,6 +105,7 @@ def run_agent(
     effort: str = DEFAULT_EFFORT,
     max_steps: int = MAX_STEPS,
     timeout_s: float = DEFAULT_TIMEOUT_S,
+    context_strategy: str = "none",
 ) -> AgentRun:
     client = client or anthropic.Anthropic()
     deadline = time.monotonic() + timeout_s
@@ -115,6 +120,11 @@ def run_agent(
     input_tokens = output_tokens = 0
     cost = 0.0
     invalid_submits = 0
+    cleared_uses = cleared_tokens = 0
+    extra_kwargs = merge_kwargs(
+        fallback_kwargs(model),                # 被安全策略拒绝时，服务端自动换模型重试
+        request_kwargs(context_strategy),      # 上下文管理策略（见 context.py）
+    )
 
     for step in range(1, max_steps + 1):
         try:
@@ -127,7 +137,7 @@ def run_agent(
                     tools=ALL_TOOLS,
                     messages=messages,
                     output_config={"effort": effort},
-                    **fallback_kwargs(model),  # 被安全策略拒绝时，服务端自动换模型重试
+                    **extra_kwargs,
                 ),
                 deadline,
             )
@@ -137,6 +147,11 @@ def run_agent(
         output_tokens += response.usage.output_tokens
         # 每次请求单独计价：Haiku 的长 prompt 价格按单次请求的输入长度判断
         cost += request_cost(model, response.usage.input_tokens, response.usage.output_tokens)
+        uses, tokens = cleared_stats(response)
+        cleared_uses += uses
+        cleared_tokens += tokens
+        if verbose and uses:
+            print(f"[step {step}] 清理了 {uses} 个旧的工具结果，少发 {tokens:,} token")
 
         # 原样追加模型的回复（包括 thinking 块），之后的请求才能接上它的推理
         messages.append({"role": "assistant", "content": response.content})
@@ -168,7 +183,8 @@ def run_agent(
                     # 把校验错误发回给模型，让它改正后重新提交
                     tool_results.append(_tool_result(block.id, f"Invalid triage, fix and resubmit: {e}", is_error=True))
                     continue
-                return AgentRun(result, step, tool_calls, input_tokens, output_tokens, cost)
+                return AgentRun(result, step, tool_calls, input_tokens, output_tokens, cost,
+                                context_strategy, cleared_uses, cleared_tokens)
 
             output, is_error = run_tool(block.name, block.input, log_text)
             tool_results.append(_tool_result(block.id, output, is_error))

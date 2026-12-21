@@ -1,6 +1,7 @@
 """eval 和计价的离线测试，不调用 API。"""
 
 import argparse
+from types import SimpleNamespace
 
 import pytest
 
@@ -20,7 +21,8 @@ def _fake_runner(answers: dict[str, str]):
         else:
             raise RuntimeError("no answer")
         result = TriageResult(category=category, confidence=0.8, summary="s", evidence=[], suggested_next_step="n")
-        return result, 100, 10, 0.01, 2
+        return SimpleNamespace(result=result, input_tokens=100, output_tokens=10, cost_usd=0.01, steps=2,
+                               cleared_input_tokens=5)
 
     return runner
 
@@ -38,6 +40,7 @@ def test_evaluate_and_summarize():
     assert abs(s["accuracy"] - 1 / 3) < 1e-9
     assert s["input_tokens"] == 200 and s["output_tokens"] == 20
     assert s["cost_usd"] == 0.02
+    assert s["cleared_input_tokens"] == 10
 
 
 def test_main_writes_results(tmp_path, monkeypatch):
@@ -49,7 +52,7 @@ def test_main_writes_results(tmp_path, monkeypatch):
 
 
 def _args(**kw):
-    defaults = {"sweep": False, "mode": "both", "models": "opus", "efforts": None}
+    defaults = {"sweep": False, "mode": "both", "models": "opus", "efforts": None, "context": "none"}
     return argparse.Namespace(**{**defaults, **kw})
 
 
@@ -73,3 +76,12 @@ def test_request_cost():
 def test_haiku_has_no_fallback():
     assert fallback_kwargs("haiku") == {}
     assert fallback_kwargs("opus")["fallbacks"] == "default"
+
+
+def test_context_strategies_only_multiply_agent_configs():
+    configs = build_configs(_args(models="haiku", context="none,clear_tool_results"))
+    assert [c.name for c in configs] == [
+        "classify/haiku/low", "agent/haiku/medium", "agent/haiku/medium/clear_tool_results",
+    ]
+    with pytest.raises(SystemExit):
+        build_configs(_args(context="magic"))
