@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 import anthropic
 from pydantic import ValidationError
 
-from triage.context import cleared_stats, merge_kwargs, request_kwargs
+from triage.context import SummarizeSettings, cleared_stats, merge_kwargs, request_kwargs, summarize_history
 from triage.models import DEFAULT_MODEL, fallback_kwargs, request_cost, resolve
 from triage.retry import DeadlineExceeded, call_with_deadline
 from triage.schema import TriageResult, strict_json_schema
@@ -95,6 +95,7 @@ class AgentRun:
     context_strategy: str = "none"
     cleared_tool_uses: int = 0       # clear_tool_results 策略清掉的工具调用次数（各轮累加）
     cleared_input_tokens: int = 0    # 以及因此少发的输入 token
+    compactions: int = 0             # summarize 策略做了几次摘要
 
 
 def run_agent(
@@ -110,12 +111,10 @@ def run_agent(
     client = client or anthropic.Anthropic()
     deadline = time.monotonic() + timeout_s
     n_lines = len(log_text.splitlines())
-    messages: list[dict] = [
-        {
-            "role": "user",
-            "content": f"A CI job failed. Its log has {n_lines} lines. Investigate it with the tools and submit your triage.",
-        }
-    ]
+    task = f"A CI job failed. Its log has {n_lines} lines. Investigate it with the tools and submit your triage."
+    messages: list[dict] = [{"role": "user", "content": task}]
+    summarize = SummarizeSettings()
+    compactions = 0
     tool_calls: list[tuple[str, dict]] = []
     input_tokens = output_tokens = 0
     cost = 0.0
@@ -184,13 +183,27 @@ def run_agent(
                     tool_results.append(_tool_result(block.id, f"Invalid triage, fix and resubmit: {e}", is_error=True))
                     continue
                 return AgentRun(result, step, tool_calls, input_tokens, output_tokens, cost,
-                                context_strategy, cleared_uses, cleared_tokens)
+                                context_strategy, cleared_uses, cleared_tokens, compactions)
 
             output, is_error = run_tool(block.name, block.input, log_text)
             tool_results.append(_tool_result(block.id, output, is_error))
 
         # 同一轮的所有工具结果放在同一条 user 消息里
         messages.append({"role": "user", "content": tool_results})
+
+        # summarize 策略：上一次请求的输入已经超过阈值，下一次请求之前先把历史压缩成摘要
+        if context_strategy == "summarize" and response.usage.input_tokens >= summarize.trigger_input_tokens:
+            try:
+                compaction = summarize_history(client, messages, task, model, deadline, summarize)
+            except DeadlineExceeded as e:
+                raise AgentTimeout(f"{timeout_s:g} 秒内没有完成（摘要时）") from e
+            messages = compaction.messages
+            compactions += 1
+            input_tokens += compaction.input_tokens
+            output_tokens += compaction.output_tokens
+            cost += compaction.cost_usd
+            if verbose:
+                print(f"[step {step}] 上下文达到 {response.usage.input_tokens:,} token，已压缩成摘要：\n{compaction.summary}\n")
 
     raise AgentStepLimit(f"{max_steps} 轮之后还没有提交结论。")
 

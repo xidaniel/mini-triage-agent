@@ -180,3 +180,37 @@ def test_unknown_context_strategy():
     client, _ = _fake_client([SUBMIT])
     with pytest.raises(ValueError):
         run_agent(LOG, client=client, context_strategy="magic")
+
+
+def _big(msg: dict, input_tokens: int) -> dict:
+    return {**msg, "usage": {"input_tokens": input_tokens, "output_tokens": 5}}
+
+
+def test_summarize_replaces_history_with_summary_when_over_threshold():
+    summary = _message([{"type": "text", "text": "Read the last line; nothing found yet."}], "end_turn")
+    client, requests = _fake_client([_big(LOOP, 20_000), summary, SUBMIT])
+    run = run_agent(LOG, client=client, context_strategy="summarize")
+
+    assert run.compactions == 1 and run.steps == 2
+    summarizer_request, after = requests[1], requests[2]
+    # 摘要请求：一条纯文本的 transcript，不带工具
+    assert "tools" not in summarizer_request
+    assert "[tool call] get_log_tail" in summarizer_request["messages"][0]["content"]
+    # 压缩后的历史只有一条 user 消息：任务 + 摘要 + 最近一轮工具结果原文，没有任何旧的 tool_use / thinking
+    assert len(after["messages"]) == 1
+    text = after["messages"][0]["content"]
+    assert "Read the last line; nothing found yet." in text and "Last 1 of 4 lines" in text
+    # 摘要那次调用的 token 也计入总量
+    assert run.input_tokens == 20_000 + 10 + 10
+
+
+def test_summarize_not_triggered_below_threshold():
+    client, requests = _fake_client([LOOP, SUBMIT])
+    run = run_agent(LOG, client=client, context_strategy="summarize")
+    assert run.compactions == 0 and len(requests) == 2 and len(requests[1]["messages"]) == 3
+
+
+def test_summarize_sends_no_context_management():
+    client, requests = _fake_client([SUBMIT])
+    run_agent(LOG, client=client, context_strategy="summarize")
+    assert "context_management" not in requests[0]

@@ -4,7 +4,7 @@
     python -m evals.run_eval --mode agent --models opus,sonnet,haiku
     python -m evals.run_eval --mode agent --efforts low,medium
     python -m evals.run_eval --sweep                          # 预设的一组对比，约 3 到 5 美元
-    python -m evals.run_eval --mode agent --models haiku --efforts low --context none,clear_tool_results
+    python -m evals.run_eval --mode agent --models haiku --efforts low --context none,clear_tool_results,summarize
     python -m evals.run_eval --limit 2                        # 只跑前 2 条，调试用
 
 每条样本会调用 API，产生费用。结果会存到 evals/results/<时间>.json，方便对比不同版本。
@@ -56,6 +56,7 @@ class SampleResult:
     seconds: float
     steps: int | None = None       # 只有 agent 有
     cleared_input_tokens: int = 0  # 上下文策略清掉的输入 token（只有 agent 有）
+    compactions: int = 0           # summarize 策略做了几次摘要（只有 agent 有）
     error: str | None = None       # 调用失败时的错误信息
     note: str | None = None        # 这条样本难在哪里（来自 dataset.jsonl）
 
@@ -103,7 +104,7 @@ def evaluate(runner: Runner, samples: list[dict]) -> list[SampleResult]:
             r = SampleResult(sample["log"], sample["expected"], run.result.category.value, run.result.confidence,
                              run.input_tokens, run.output_tokens, run.cost_usd, time.monotonic() - start,
                              getattr(run, "steps", None), getattr(run, "cleared_input_tokens", 0),
-                             note=sample.get("note"))
+                             getattr(run, "compactions", 0), note=sample.get("note"))
         except Exception as e:  # 一条失败不影响其他样本，记为错误
             r = SampleResult(sample["log"], sample["expected"], None, None, 0, 0, 0.0,
                              time.monotonic() - start, error=repr(e), note=sample.get("note"))
@@ -124,6 +125,7 @@ def summarize(results: list[SampleResult]) -> dict:
         "output_tokens": sum(r.output_tokens for r in results),
         "cost_usd": round(sum(r.cost_usd for r in results), 4),
         "cleared_input_tokens": sum(r.cleared_input_tokens for r in results),
+        "compactions": sum(r.compactions for r in results),
         "avg_seconds": round(sum(r.seconds for r in results) / n, 2) if n else 0.0,
     }
 
@@ -159,11 +161,11 @@ def build_configs(args) -> list[Config]:
 def print_table(report: dict) -> None:
     width = max(24, *(len(n) + 2 for n in report))
     print(f"\n{'config':<{width}}{'accuracy':>11}{'errors':>8}{'in tok':>11}{'out tok':>10}"
-          f"{'cleared':>10}{'cost $':>9}{'avg s':>8}")
+          f"{'cleared':>10}{'compact':>9}{'cost $':>9}{'avg s':>8}")
     for name, data in report.items():
         s = data["summary"]
         print(f"{name:<{width}}{s['correct']:>4}/{s['samples']:<2} {s['accuracy']:>4.0%}{s['errors']:>7}"
-              f"{s['input_tokens']:>11,}{s['output_tokens']:>10,}{s['cleared_input_tokens']:>10,}"
+              f"{s['input_tokens']:>11,}{s['output_tokens']:>10,}{s['cleared_input_tokens']:>10,}{s['compactions']:>9}"
               f"{s['cost_usd']:>9.4f}{s['avg_seconds']:>8}")
 
 
