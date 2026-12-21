@@ -6,6 +6,7 @@
     python -m triage --agent --max-steps 1 <log>                  # 试一下最大步数限制
     python -m triage --agent --timeout 2 <log>                    # 试一下超时
     python -m triage --agent --context clear_tool_results <log>   # 清理旧的工具结果
+    python -m triage --agent --context summarize <log>            # 超过阈值自动摘要
 """
 
 import argparse
@@ -42,6 +43,8 @@ def main() -> int:
         if args.agent:
             run = run_agent(log_text, verbose=True, model=args.model, effort=args.effort or "medium",
                             max_steps=args.max_steps, timeout_s=args.timeout, context_strategy=args.context)
+            if run.compactions:
+                print(f"\n上下文摘要：共压缩 {run.compactions} 次")
             if run.cleared_input_tokens:
                 print(f"\n上下文清理：共清掉 {run.cleared_tool_uses} 个旧的工具结果，少发 {run.cleared_input_tokens:,} 输入 token")
             print(f"\n{run.steps} 轮，{len(run.tool_calls)} 次工具调用，", end="")

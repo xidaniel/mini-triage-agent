@@ -14,8 +14,8 @@
 | 3c | 模型和 effort 对比（`--models` / `--efforts` / `--sweep`），按模型分别计价 | 已完成 | ✅ |
 | 3d | 最大步数、整体超时、结构化输出重试（`triage/retry.py`） | 已完成 | ✅ |
 | 4a | 上下文压缩 1：清理旧的工具结果（`--context clear_tool_results`） | 已完成 | ✅ |
-| 4b | 上下文压缩 2：超过阈值自动摘要 | | 下一步 |
-| 4c | 上下文压缩 3：结构化笔记 | | 待定 |
+| 4b | 上下文压缩 2：超过阈值自动摘要（`--context summarize`） | 已完成 | ✅ |
+| 4c | 上下文压缩 3：结构化笔记 | | 下一步 |
 | 之后 | 检索相似历史失败（RAG）、威胁模型、自动开 PR 等 | Cherry | 待定 |
 
 ## 目录结构
@@ -28,7 +28,7 @@ triage/
   __main__.py         命令行入口
   tools.py            第 2 周：agent 的日志工具
   agent.py            第 2 周：agent 循环
-  context.py          上下文管理策略（清理旧的工具结果等）
+  context.py          上下文管理策略（清理旧的工具结果、自动摘要）
   retry.py            整体截止时间和重试
 evals/
   dataset.jsonl       带标准答案的样本
@@ -83,9 +83,9 @@ tests/                不调用 API 的小测试
    `--sweep` 会跑 agent 在 Opus / Sonnet / Haiku × low / medium 上的 6 种组合，外加单次调用的 Sonnet 和 Haiku。
 9. **对比上下文策略**：
    ```bash
-   python -m evals.run_eval --mode agent --models haiku --efforts low --context none,clear_tool_results
+   python -m evals.run_eval --mode agent --models haiku --efforts low --context none,clear_tool_results,summarize
    ```
-   对比表的 `cleared` 一列是清理掉的输入 token。
+   对比表的 `cleared` 一列是清理掉的输入 token，`compact` 一列是做了几次摘要。
 
 ## 实验结果（2026-12-19，20 条样本）
 
@@ -116,6 +116,7 @@ tests/                不调用 API 的小测试
 ## 设计说明（面试时可以讲）
 
 - **清理旧的工具结果用服务端 context editing**：我们用的模型有 preserved thinking，每个 thinking 块绑定了它产生时的完整历史。在客户端删改旧消息会让后面的 thinking 块全部失效（可能返回 400），也会打掉 prompt cache。服务端清理不改我们发出去的 messages，只改送给模型的副本，所以不算修改历史。
+- **摘要替换整个历史**：超过阈值时单独调一次模型写摘要，新历史只有一条消息（任务 + 摘要 + 最近一轮工具结果的原文）。不采用"摘要 + 保留最近几轮原消息"，因为保留下来的那几轮里的 thinking 块是在完整历史下产生的，接在摘要后面会失效。
 
 - **两层重试**：传输层（限流、5xx、网络错误）在截止时间内指数退避重试；输出层（被 max_tokens 截断、本地校验失败）重新调用模型，截断时 max_tokens 翻倍。模型拒绝不重试。
 - **整体超时而不是每次请求的超时**：SDK 默认超时是每次尝试的，加上重试可能等好几倍时间。`retry.py` 给每次尝试只分配剩余时间，并关掉 SDK 自己的重试，所以 `--timeout 30` 就是最多 30 秒。

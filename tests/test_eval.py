@@ -22,7 +22,7 @@ def _fake_runner(answers: dict[str, str]):
             raise RuntimeError("no answer")
         result = TriageResult(category=category, confidence=0.8, summary="s", evidence=[], suggested_next_step="n")
         return SimpleNamespace(result=result, input_tokens=100, output_tokens=10, cost_usd=0.01, steps=2,
-                               cleared_input_tokens=5)
+                               cleared_input_tokens=5, compactions=1)
 
     return runner
 
@@ -40,7 +40,7 @@ def test_evaluate_and_summarize():
     assert abs(s["accuracy"] - 1 / 3) < 1e-9
     assert s["input_tokens"] == 200 and s["output_tokens"] == 20
     assert s["cost_usd"] == 0.02
-    assert s["cleared_input_tokens"] == 10
+    assert s["cleared_input_tokens"] == 10 and s["compactions"] == 2
 
 
 def test_main_writes_results(tmp_path, monkeypatch):
